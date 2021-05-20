@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -17,9 +19,10 @@ public class GameScreen implements Screen {
 
     // graphics
     private SpriteBatch batch;
-    private Texture[] backgrounds;
-    private Texture backgroundFilter;
-    private Texture backgroundFilterLight;
+    private TextureAtlas textureAtlas;
+
+    private TextureRegion[] backgrounds;
+    private TextureRegion backgroundFilter, backgroundFilterLight;
 
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
@@ -34,14 +37,17 @@ public class GameScreen implements Screen {
         camera = new OrthographicCamera();
         viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
 
-        backgrounds = new Texture[5];
-        backgrounds[0] = new Texture("StarBackground00.png");
-        backgrounds[1] = new Texture("StarBackground01.png");
-        backgrounds[2] = new Texture("StarBackground02.png");
-        backgrounds[3] = new Texture("StarBackground03.png");
-        backgrounds[4] = new Texture("StarBackground04.png");
-        backgroundFilter = new Texture("DarkBackgroundFilter.png");
-        backgroundFilterLight = new Texture("DarkBackgroundFilterLight.png");
+        // set up the texture atlas
+        textureAtlas = new TextureAtlas("./spritesAtlas/spazeShooturrSprites.atlas");
+
+        backgrounds = new TextureRegion[5];
+        backgrounds[0] = textureAtlas.findRegion("StarBackground00");
+        backgrounds[1] = textureAtlas.findRegion("StarBackground01");
+        backgrounds[2] = textureAtlas.findRegion("StarBackground02");
+        backgrounds[3] = textureAtlas.findRegion("StarBackground03");
+        backgrounds[4] = textureAtlas.findRegion("StarBackground04");
+        backgroundFilter = textureAtlas.findRegion("DarkBackgroundFilter");
+        backgroundFilterLight = textureAtlas.findRegion("DarkBackgroundFilterLight");
 
         backgroundMaxScrollingSpeed = (float)WORLD_HEIGHT / 2;
 
