@@ -17,13 +17,11 @@ public class GameScreen implements Screen {
 
     // graphics
     private SpriteBatch batch;
-//    private Texture background;
     private Texture[] backgrounds;
     private Texture backgroundFilter;
     private Texture backgroundFilterLight;
 
     // timing
-//    private int backgroundOffset;
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
     private float backgroundMaxScrollingSpeed;
 
@@ -35,9 +33,6 @@ public class GameScreen implements Screen {
 
         camera = new OrthographicCamera();
         viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
-
-//        background = new Texture("StarBackground00.png");
-//        backgroundOffset = 0;
 
         backgrounds = new Texture[5];
         backgrounds[0] = new Texture("StarBackground00.png");
