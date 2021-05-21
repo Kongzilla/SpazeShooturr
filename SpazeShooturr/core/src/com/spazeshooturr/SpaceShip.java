@@ -95,6 +95,10 @@ public abstract class SpaceShip {
         }
     }
 
+    public void translate(float xChange, float yChange) {
+        drawingBox.setPosition(drawingBox.x + xChange, drawingBox.y + yChange);
+    }
+
     public void draw(Batch batch) {
         batch.draw(shipTextureRegion, drawingBox.x, drawingBox.y, drawingBox.width, drawingBox.height);
         if (shield > 0) {

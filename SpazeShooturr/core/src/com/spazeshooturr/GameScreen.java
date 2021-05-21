@@ -1,5 +1,7 @@
 package com.spazeshooturr;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -104,6 +106,8 @@ public class GameScreen implements Screen {
     public void render(float deltaTime) {
         batch.begin();
 
+        detectInput(deltaTime);
+
         playerSpaceShip.update(deltaTime);
         enemySpaceShip.update(deltaTime);
 
@@ -123,6 +127,37 @@ public class GameScreen implements Screen {
         detectCollisions();
 
         batch.end();
+    }
+
+    private void detectInput(float deltaTime) {
+        // keyboard input
+
+        // max move distance
+
+        // check keys
+
+        float leftLimit, rightLimit, upLimit, downLimit;
+        leftLimit = -playerSpaceShip.boundingBox.x;
+        downLimit = -playerSpaceShip.boundingBox.y;
+        rightLimit = WORLD_WIDTH - playerSpaceShip.boundingBox.x - playerSpaceShip.boundingBox.width;
+        upLimit = WORLD_HEIGHT / 2 - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
+
+        float movement = playerSpaceShip.movementSpeed * deltaTime;
+
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) && rightLimit > 0) {
+            playerSpaceShip.translate(Math.min(movement, rightLimit), 0F);
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.UP) && upLimit > 0) {
+            playerSpaceShip.translate(0F, Math.min(movement, upLimit));
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.LEFT) && leftLimit < 0) {
+            playerSpaceShip.translate(Math.max(-movement, leftLimit), 0F);
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.DOWN) && downLimit < 0) {
+            playerSpaceShip.translate(0F, Math.max(-movement, downLimit));
+        }
+
+        // touch input (also mouse)
     }
 
     private void detectCollisions() {
