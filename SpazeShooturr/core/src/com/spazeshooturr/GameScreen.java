@@ -160,6 +160,36 @@ public class GameScreen implements Screen {
         }
 
         // touch input (also mouse)
+        if (Gdx.input.isTouched()) {
+            // get screen position of touch
+            float xTouchPixels = Gdx.input.getX();
+            float yTouchPixels = Gdx.input.getY();
+
+            // convert to world position
+            Vector2 touchpoint = new Vector2(xTouchPixels, yTouchPixels);
+            touchpoint = viewport.unproject(touchpoint);
+
+            // calculate x and y differences
+            Vector2 playerShipCenter = new Vector2(playerSpaceShip.drawingBox.x + playerSpaceShip.drawingBox.width / 2,
+                    playerSpaceShip.drawingBox.y + playerSpaceShip.drawingBox.height / 2);
+
+            float touchDistance = touchpoint.dst(playerShipCenter);
+            if (touchDistance > TOUCH_MOVEMENT_THRESHOLD) {
+                float xTouchDifference = touchpoint.x - playerShipCenter.x;
+                float yTouchDifference = touchpoint.y - playerShipCenter.y;
+
+                // scale to max speed of ship
+                float xMove = xTouchDifference / touchDistance * playerSpaceShip.movementSpeed * deltaTime;
+                float yMove = yTouchDifference / touchDistance * playerSpaceShip.movementSpeed * deltaTime;
+
+                if (xMove > 0) xMove = Math.min(xMove, rightLimit);
+                else xMove = Math.max(xMove, leftLimit);
+                if (yMove > 0) yMove = Math.min(yMove, upLimit);
+                else yMove = Math.max(yMove, downLimit);
+
+                playerSpaceShip.translate(xMove, yMove);
+            }
+        }
     }
 
     private void detectCollisions() {
