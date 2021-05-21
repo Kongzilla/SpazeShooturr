@@ -12,8 +12,7 @@ public abstract class SpaceShip {
     int shield;
 
     // position & dimension
-    float xPosition, yPosition; // lower-left corner
-    float width, height;
+    Rectangle drawingBox;
     Rectangle boundingBox;
 
     // laser information
@@ -30,19 +29,21 @@ public abstract class SpaceShip {
     float resizedWidth;
     float resizedHeight;
     protected float getResizedXPos() {
-        return xPosition + ((width - resizedWidth) / 2F);
+        return drawingBox.x + ((drawingBox.width - resizedWidth) / 2F);
     }
     protected float getResizedYPos() {
-        return yPosition + ((height - resizedHeight) / 2F);
+        return drawingBox.y + ((drawingBox.height - resizedHeight) / 2F);
     }
 
     float resizedHitboxFactor = 0.6F;
     float resizedHitboxWidth;
     float resizedHitboxHeight;
     protected float getResizedXHitbox() {
-        return xPosition + ((width - resizedHitboxWidth) / 2F);
+        return drawingBox.x + ((drawingBox.width - resizedHitboxWidth) / 2F);
     }
-    protected float getResizedYHitbox() { return yPosition + ((height - resizedHitboxHeight) / 2F); }
+    protected float getResizedYHitbox() {
+        return drawingBox.y + ((drawingBox.height - resizedHitboxHeight) / 2F);
+    }
 
 
     public SpaceShip(float xCenter, float yCenter,
@@ -54,11 +55,6 @@ public abstract class SpaceShip {
                      TextureRegion laserTextureRegion) {
         this.movementSpeed = movementSpeed;
         this.shield = shield;
-
-        this.xPosition = xCenter - width/2;
-        this.yPosition = yCenter - height/2;
-        this.width = width;
-        this.height = height;
 
         this.laserWidth = laserWidth;
         this.laserHeight = laserHeight;
@@ -74,6 +70,7 @@ public abstract class SpaceShip {
         this.resizedHitboxWidth = width * resizedHitboxFactor;
         this.resizedHitboxHeight = height * resizedHitboxFactor;
 
+        this.drawingBox = new Rectangle(xCenter - width/2, yCenter - height/2, width, height);
         this.boundingBox = new Rectangle(getResizedXHitbox(), getResizedYHitbox(), resizedHitboxWidth, resizedHitboxHeight);
     }
 
@@ -99,7 +96,7 @@ public abstract class SpaceShip {
     }
 
     public void draw(Batch batch) {
-        batch.draw(shipTextureRegion, xPosition, yPosition, width, height);
+        batch.draw(shipTextureRegion, drawingBox.x, drawingBox.y, drawingBox.width, drawingBox.height);
         if (shield > 0) {
             batch.draw(shieldTextureRegion, getResizedXPos(), getResizedYPos(), resizedWidth, resizedHeight);
         }

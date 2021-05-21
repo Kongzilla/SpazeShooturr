@@ -130,7 +130,7 @@ public class GameScreen implements Screen {
         ListIterator<LaserBullet> laserIterator = playerLaserList.listIterator();
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
-            if (enemySpaceShip.intersects(laserBullet.getBoundingBox())) {
+            if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
                 enemySpaceShip.hit(laserBullet);
                 laserIterator.remove();
             }
@@ -140,7 +140,7 @@ public class GameScreen implements Screen {
         laserIterator = enemyLaserList.listIterator();
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
-            if (playerSpaceShip.intersects(laserBullet.getBoundingBox())) {
+            if (playerSpaceShip.intersects(laserBullet.boundingBox)) {
                 playerSpaceShip.hit(laserBullet);
                 laserIterator.remove();
             }
@@ -166,8 +166,8 @@ public class GameScreen implements Screen {
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
             laserBullet.draw(batch);
-            laserBullet.yPosition += laserBullet.movementSpeed * deltaTime;
-            if (laserBullet.yPosition > WORLD_HEIGHT) {
+            laserBullet.boundingBox.y += laserBullet.movementSpeed * deltaTime;
+            if (laserBullet.boundingBox.y > WORLD_HEIGHT) {
                 laserIterator.remove();
             }
         }
@@ -176,8 +176,8 @@ public class GameScreen implements Screen {
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
             laserBullet.draw(batch);
-            laserBullet.yPosition -= laserBullet.movementSpeed * deltaTime;
-            if (laserBullet.yPosition < 0) {
+            laserBullet.boundingBox.y -= laserBullet.movementSpeed * deltaTime;
+            if (laserBullet.boundingBox.y + laserBullet.boundingBox.height < 0) {
                 laserIterator.remove();
             }
         }

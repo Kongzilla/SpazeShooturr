@@ -17,9 +17,9 @@ public class EnemySpaceShip extends SpaceShip {
     @Override
     public LaserBullet[] fireLasers() {
         LaserBullet[] laserBullet = new LaserBullet[2];
-        laserBullet[0] = new LaserBullet(xPosition + width * 0.20F, yPosition + height * 0.5F - laserHeight,
+        laserBullet[0] = new LaserBullet(drawingBox.x + drawingBox.width * 0.20F, drawingBox.y + drawingBox.height * 0.5F - laserHeight,
                 laserWidth, laserHeight, laserMovementSpeed, laserTextureRegion);
-        laserBullet[1] = new LaserBullet(xPosition + width * 0.80F, yPosition + height * 0.5F - laserHeight,
+        laserBullet[1] = new LaserBullet(drawingBox.x + drawingBox.width * 0.80F, drawingBox.y + drawingBox.height * 0.5F - laserHeight,
                 laserWidth, laserHeight, laserMovementSpeed, laserTextureRegion);
 
         timeSinceLastShot = 0;
