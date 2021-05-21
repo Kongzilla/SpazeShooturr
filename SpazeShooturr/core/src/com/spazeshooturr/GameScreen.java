@@ -29,7 +29,7 @@ public class GameScreen implements Screen {
     private float backgroundMaxScrollingSpeed;
 
     // world parameters
-    private final int WORLD_WIDTH = 64;
+    private final int WORLD_WIDTH = 72;
     private final int WORLD_HEIGHT = 128;
 
     GameScreen() {
