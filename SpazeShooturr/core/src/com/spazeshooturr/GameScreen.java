@@ -119,7 +119,33 @@ public class GameScreen implements Screen {
         // lasers
         renderLasers(deltaTime);
 
+        // collisions
+        detectCollisions();
+
         batch.end();
+    }
+
+    private void detectCollisions() {
+        // for each player laser, check collision on enemy
+        ListIterator<LaserBullet> laserIterator = playerLaserList.listIterator();
+        while(laserIterator.hasNext()) {
+            LaserBullet laserBullet = laserIterator.next();
+            if (enemySpaceShip.intersects(laserBullet.getBoundingBox())) {
+                enemySpaceShip.hit(laserBullet);
+                laserIterator.remove();
+            }
+        }
+
+        // for each enemy laser, check collision on player
+        laserIterator = enemyLaserList.listIterator();
+        while(laserIterator.hasNext()) {
+            LaserBullet laserBullet = laserIterator.next();
+            if (playerSpaceShip.intersects(laserBullet.getBoundingBox())) {
+                playerSpaceShip.hit(laserBullet);
+                laserIterator.remove();
+            }
+        }
+
     }
 
     private void renderLasers(float deltaTime) {
