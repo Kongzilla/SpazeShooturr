@@ -85,10 +85,10 @@ public class GameScreen implements Screen {
     }
 
     private void initGameObjects() {
-        playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 2, 3,
+        playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 2, 6,
                 1F, 4, 75, 0.3F,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
-        enemySpaceShip = new EnemySpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 2, 3,
+        enemySpaceShip = new EnemySpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 2, 2,
                 1F, 4, 50, 0.7F,
                 enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion);
         playerLaserList = new LinkedList<>();
