@@ -1,0 +1,29 @@
+package com.spazeshooturr;
+
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+public class EnemySpaceShip extends SpaceShip {
+
+    public EnemySpaceShip(float xCenter, float yCenter,
+                           float width, float height,
+                           float movementSpeed, int shield,
+                           float laserWidth, float laserHeight,
+                           float laserMovementSpeed, float timeBetweenShots,
+                           TextureRegion shipTextureRegion, TextureRegion shieldTextureRegion,
+                           TextureRegion laserTextureRegion) {
+        super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion);
+    }
+
+    @Override
+    public LaserBullet[] fireLasers() {
+        LaserBullet[] laserBullet = new LaserBullet[2];
+        laserBullet[0] = new LaserBullet(xPosition + width * 0.20F, yPosition + height * 0.5F - laserHeight,
+                laserWidth, laserHeight, laserMovementSpeed, laserTextureRegion);
+        laserBullet[1] = new LaserBullet(xPosition + width * 0.80F, yPosition + height * 0.5F - laserHeight,
+                laserWidth, laserHeight, laserMovementSpeed, laserTextureRegion);
+
+        timeSinceLastShot = 0;
+
+        return laserBullet;
+    }
+}

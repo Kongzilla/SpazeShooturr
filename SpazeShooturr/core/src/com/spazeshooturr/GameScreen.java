@@ -9,6 +9,9 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
+import java.util.LinkedList;
+import java.util.ListIterator;
+
 public class GameScreen implements Screen {
 
     // screen
@@ -25,7 +28,8 @@ public class GameScreen implements Screen {
     private float backgroundHeight; // height of background in World Units
 
     private TextureRegion playerShipTextureRegion, enemyShipTextureRegion,
-            playerShieldTextureRegion, enemyShieldTextureRegion;
+            playerShieldTextureRegion, enemyShieldTextureRegion,
+            basicLaserTextureRegion, enemyLaserTextureRegion;
 
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
@@ -38,6 +42,9 @@ public class GameScreen implements Screen {
     // game objects
     private SpaceShip playerSpaceShip;
     private SpaceShip enemySpaceShip;
+    private LinkedList<LaserBullet> playerLaserList;
+    private LinkedList<LaserBullet> enemyLaserList;
+
     GameScreen() {
 
         camera = new OrthographicCamera();
@@ -72,13 +79,20 @@ public class GameScreen implements Screen {
 
         playerShieldTextureRegion = textureAtlas.findRegion("ShieldBlue");
         enemyShieldTextureRegion = textureAtlas.findRegion("ShieldEnemyRed");
+
+        basicLaserTextureRegion = textureAtlas.findRegion("BulletBlue");
+        enemyLaserTextureRegion = textureAtlas.findRegion("BulletRed");
     }
 
     private void initGameObjects() {
-        playerSpaceShip = new SpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 2, 3,
-                playerShipTextureRegion, playerShieldTextureRegion);
-        enemySpaceShip = new SpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 2, 3,
-                enemyShipTextureRegion, enemyShieldTextureRegion);
+        playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 2, 3,
+                1F, 4, 75, 0.3F,
+                playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
+        enemySpaceShip = new EnemySpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 2, 3,
+                1F, 4, 50, 0.7F,
+                enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion);
+        playerLaserList = new LinkedList<>();
+        enemyLaserList = new LinkedList<>();
     }
 
     @Override
@@ -90,6 +104,9 @@ public class GameScreen implements Screen {
     public void render(float deltaTime) {
         batch.begin();
 
+        playerSpaceShip.update(deltaTime);
+        enemySpaceShip.update(deltaTime);
+
         // scrolling background
         renderBackground(deltaTime);
 
@@ -98,6 +115,41 @@ public class GameScreen implements Screen {
 
         // player ships
         playerSpaceShip.draw(batch);
+
+        // lasers
+        if (playerSpaceShip.canFireLaser()) {
+            LaserBullet[] lasers = playerSpaceShip.fireLasers();
+            for (LaserBullet laserBullet: lasers) {
+                playerLaserList.add(laserBullet);
+            }
+        }
+        if (enemySpaceShip.canFireLaser()) {
+            LaserBullet[] lasers = enemySpaceShip.fireLasers();
+            for (LaserBullet laserBullet: lasers) {
+                enemyLaserList.add(laserBullet);
+            }
+        }
+
+        ListIterator<LaserBullet> laserIterator = playerLaserList.listIterator();
+        while(laserIterator.hasNext()) {
+            LaserBullet laserBullet = laserIterator.next();
+            laserBullet.draw(batch);
+            laserBullet.yPosition += laserBullet.movementSpeed * deltaTime;
+            if (laserBullet.yPosition > WORLD_HEIGHT) {
+                laserIterator.remove();
+            }
+        }
+
+        laserIterator = enemyLaserList.listIterator();
+        while(laserIterator.hasNext()) {
+            LaserBullet laserBullet = laserIterator.next();
+            laserBullet.draw(batch);
+            laserBullet.yPosition -= laserBullet.movementSpeed * deltaTime;
+            if (laserBullet.yPosition < 0) {
+                laserIterator.remove();
+            }
+        }
+
         batch.end();
     }
 
