@@ -233,7 +233,7 @@ public class GameScreen implements Screen {
             }
             batch.draw(backgrounds[layer], 0, -backgroundOffsets[layer], WORLD_WIDTH, WORLD_HEIGHT);
             batch.draw(backgrounds[layer], 0, -backgroundOffsets[layer] + WORLD_HEIGHT, WORLD_WIDTH, WORLD_HEIGHT);
-            if (layer == 2) {
+            if (layer == 0) {
                 batch.draw(backgroundFilterLight, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
             }
             else if (layer == 4) {
