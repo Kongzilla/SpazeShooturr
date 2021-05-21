@@ -117,6 +117,12 @@ public class GameScreen implements Screen {
         playerSpaceShip.draw(batch);
 
         // lasers
+        renderLasers(deltaTime);
+
+        batch.end();
+    }
+
+    private void renderLasers(float deltaTime) {
         if (playerSpaceShip.canFireLaser()) {
             LaserBullet[] lasers = playerSpaceShip.fireLasers();
             for (LaserBullet laserBullet: lasers) {
@@ -149,8 +155,6 @@ public class GameScreen implements Screen {
                 laserIterator.remove();
             }
         }
-
-        batch.end();
     }
 
     private void renderBackground(float deltaTime) {
