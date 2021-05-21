@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -40,6 +41,7 @@ public class GameScreen implements Screen {
     // world parameters
     private final int WORLD_WIDTH = 72;
     private final int WORLD_HEIGHT = 128;
+    private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
 
     // game objects
     private SpaceShip playerSpaceShip;
@@ -140,7 +142,7 @@ public class GameScreen implements Screen {
         leftLimit = -playerSpaceShip.boundingBox.x;
         downLimit = -playerSpaceShip.boundingBox.y;
         rightLimit = WORLD_WIDTH - playerSpaceShip.boundingBox.x - playerSpaceShip.boundingBox.width;
-        upLimit = WORLD_HEIGHT / 2 - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
+        upLimit = WORLD_HEIGHT - (WORLD_HEIGHT / 3) - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
 
         float movement = playerSpaceShip.movementSpeed * deltaTime;
 
