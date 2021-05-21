@@ -58,7 +58,7 @@ public class GameScreen implements Screen {
 
     private void initTextures() {
         // set up the texture atlas
-        textureAtlas = new TextureAtlas("./spritesAtlas/spazeShooturrSprites.atlas");
+        textureAtlas = new TextureAtlas("spritesAtlas/spazeShooturrSprites.atlas");
 
         backgrounds = new TextureRegion[5];
         backgrounds[0] = textureAtlas.findRegion("StarBackground00");
