@@ -3,7 +3,6 @@ package com.spazeshooturr;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -23,6 +22,10 @@ public class GameScreen implements Screen {
 
     private TextureRegion[] backgrounds;
     private TextureRegion backgroundFilter, backgroundFilterLight;
+    private float backgroundHeight; // height of background in World Units
+
+    private TextureRegion playerShipTextureRegion, enemyShipTextureRegion,
+            playerShieldTextureRegion, enemyShieldTextureRegion;
 
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
@@ -32,11 +35,21 @@ public class GameScreen implements Screen {
     private final int WORLD_WIDTH = 72;
     private final int WORLD_HEIGHT = 128;
 
+    // game objects
+    private SpaceShip playerSpaceShip;
+    private SpaceShip enemySpaceShip;
     GameScreen() {
 
         camera = new OrthographicCamera();
         viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
 
+        initTextures();
+        initGameObjects();
+
+        batch = new SpriteBatch();
+    }
+
+    private void initTextures() {
         // set up the texture atlas
         textureAtlas = new TextureAtlas("./spritesAtlas/spazeShooturrSprites.atlas");
 
@@ -49,9 +62,23 @@ public class GameScreen implements Screen {
         backgroundFilter = textureAtlas.findRegion("DarkBackgroundFilter");
         backgroundFilterLight = textureAtlas.findRegion("DarkBackgroundFilterLight");
 
+        backgroundHeight = WORLD_HEIGHT * 2;
         backgroundMaxScrollingSpeed = (float)WORLD_HEIGHT / 2;
 
-        batch = new SpriteBatch();
+        // spaceship textures
+        playerShipTextureRegion = textureAtlas.findRegion("SpaceShip");
+        enemyShipTextureRegion = textureAtlas.findRegion("EnemySpaceShip");
+        enemyShipTextureRegion.flip(false, true);
+
+        playerShieldTextureRegion = textureAtlas.findRegion("ShieldBlue");
+        enemyShieldTextureRegion = textureAtlas.findRegion("ShieldEnemyRed");
+    }
+
+    private void initGameObjects() {
+        playerSpaceShip = new SpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 2, 3,
+                playerShipTextureRegion, playerShieldTextureRegion);
+        enemySpaceShip = new SpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 2, 3,
+                enemyShipTextureRegion, enemyShieldTextureRegion);
     }
 
     @Override
@@ -66,6 +93,11 @@ public class GameScreen implements Screen {
         // scrolling background
         renderBackground(deltaTime);
 
+        // enemy ships
+        enemySpaceShip.draw(batch);
+
+        // player ships
+        playerSpaceShip.draw(batch);
         batch.end();
     }
 
