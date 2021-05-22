@@ -114,7 +114,7 @@ public class GameScreen implements Screen {
         backgroundFilterLight = textureAtlas.findRegion("DarkBackgroundFilterLight");
 
         backgroundHeight = WORLD_HEIGHT * 2;
-        backgroundMaxScrollingSpeed = (float)WORLD_HEIGHT / 2;
+        backgroundMaxScrollingSpeed = WORLD_HEIGHT / 2;
 
         // spaceship textures
         playerShipTextureRegion = textureAtlas.findRegion("SpaceShip");
@@ -131,8 +131,8 @@ public class GameScreen implements Screen {
     }
 
     private void initGameObjects() {
-        playerSpaceShip = new PlayerSpaceShip((float)WORLD_WIDTH / 2F, (float)WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 1F, 4, 100, 0.2F,
+        playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2F,WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
         enemySpaceShipList = new LinkedList<>();
 
@@ -201,8 +201,8 @@ public class GameScreen implements Screen {
         enemySpawnTimer += deltaTime;
 
         if (enemySpawnTimer > timeBetweenEnemySpawns) {
-            enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 30, 2,
                     1F, 4, 50, 1.2F,
+            enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, WORLD_HEIGHT * 3F / 4F,7, 7, 30, 2,
                     enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion, 1F));
             enemySpawnTimer -= timeBetweenEnemySpawns;
         }
@@ -213,7 +213,7 @@ public class GameScreen implements Screen {
         leftLimit = -playerSpaceShip.boundingBox.x;
         downLimit = -playerSpaceShip.boundingBox.y;
         rightLimit = WORLD_WIDTH - playerSpaceShip.boundingBox.x - playerSpaceShip.boundingBox.width;
-        upLimit = (float)WORLD_HEIGHT - ((float)WORLD_HEIGHT / 3) - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
+        upLimit = WORLD_HEIGHT - (WORLD_HEIGHT / 3) - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
 
         float movement = playerSpaceShip.movementSpeed * deltaTime;
 
@@ -267,9 +267,9 @@ public class GameScreen implements Screen {
     private void moveEnemies(EnemySpaceShip enemySpaceShip, float deltaTime) {
         float leftLimit, rightLimit, upLimit, downLimit;
         leftLimit = -enemySpaceShip.boundingBox.x;
-        downLimit = (float)WORLD_HEIGHT / 2 - enemySpaceShip.boundingBox.y;
-        rightLimit = (float)WORLD_WIDTH - enemySpaceShip.boundingBox.x - enemySpaceShip.boundingBox.width;
-        upLimit = (float)WORLD_HEIGHT - enemySpaceShip.boundingBox.y - enemySpaceShip.boundingBox.height;
+        downLimit = WORLD_HEIGHT / 2 - enemySpaceShip.boundingBox.y;
+        rightLimit = WORLD_WIDTH - enemySpaceShip.boundingBox.x - enemySpaceShip.boundingBox.width;
+        upLimit = WORLD_HEIGHT - enemySpaceShip.boundingBox.y - enemySpaceShip.boundingBox.height;
 
         float movement = enemySpaceShip.movementSpeed * deltaTime;
 
