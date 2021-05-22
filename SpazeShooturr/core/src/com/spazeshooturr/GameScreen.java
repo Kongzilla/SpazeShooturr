@@ -92,7 +92,7 @@ public class GameScreen implements Screen {
 
     private void initGameObjects() {
         playerSpaceShip = new PlayerSpaceShip((float)WORLD_WIDTH / 2F, (float)WORLD_HEIGHT / 4F,7, 7, 70, 6,
-                1F, 4, 75, 0.2F,
+                1F, 4, 100, 0.2F,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
         enemySpaceShipList = new LinkedList<>();
 
