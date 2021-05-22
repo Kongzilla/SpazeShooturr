@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class PlayerSpaceShip extends SpaceShip {
 
+    int lives;
+
     public PlayerSpaceShip(float xCenter, float yCenter,
                            float width, float height,
                            float movementSpeed, int shield,
@@ -12,6 +14,7 @@ public class PlayerSpaceShip extends SpaceShip {
                            TextureRegion shipTextureRegion, TextureRegion shieldTextureRegion,
                            TextureRegion laserTextureRegion) {
         super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion, 0.6F);
+        lives = 3;
     }
 
     @Override
