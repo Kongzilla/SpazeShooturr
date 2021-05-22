@@ -43,8 +43,8 @@ public class GameScreen implements Screen {
     private float enemySpawnTimer = 0;
 
     // world parameters
-    private final int WORLD_WIDTH = 72;
     private final int WORLD_HEIGHT = 128;
+    private final int WORLD_WIDTH = Gdx.graphics.getWidth() * WORLD_HEIGHT / Gdx.graphics.getHeight();;
     private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
 
     // game objects
