@@ -35,7 +35,7 @@ public abstract class SpaceShip {
         return drawingBox.y + ((drawingBox.height - resizedHeight) / 2F);
     }
 
-    float resizedHitboxFactor = 0.6F;
+    float resizedHitboxFactor;
     float resizedHitboxWidth;
     float resizedHitboxHeight;
     protected float getResizedXHitbox() {

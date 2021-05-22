@@ -154,6 +154,7 @@ public class GameScreen implements Screen {
             enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
                     1F, 4, 50, 1.3F,
                     enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion));
+                    enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion, 1F));
             enemySpawnTimer -= timeBetweenEnemySpawns;
         }
     }

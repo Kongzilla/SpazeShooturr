@@ -11,7 +11,7 @@ public class PlayerSpaceShip extends SpaceShip {
                            float laserMovementSpeed, float timeBetweenShots,
                            TextureRegion shipTextureRegion, TextureRegion shieldTextureRegion,
                            TextureRegion laserTextureRegion) {
-        super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion);
+        super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion, 0.6F);
     }
 
     @Override

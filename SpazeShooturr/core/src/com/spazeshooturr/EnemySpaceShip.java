@@ -15,8 +15,8 @@ public class EnemySpaceShip extends SpaceShip {
                            float laserWidth, float laserHeight,
                            float laserMovementSpeed, float timeBetweenShots,
                            TextureRegion shipTextureRegion, TextureRegion shieldTextureRegion,
-                           TextureRegion laserTextureRegion) {
-        super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion);
+                           TextureRegion laserTextureRegion, float hitboxFactor) {
+        super(xCenter, yCenter, width, height, movementSpeed, shield, laserWidth, laserHeight, laserMovementSpeed, timeBetweenShots, shipTextureRegion, shieldTextureRegion, laserTextureRegion, hitboxFactor);
 
         directionVector = new Vector2(0, -1);
     }
