@@ -89,7 +89,7 @@ public class GameScreen implements Screen {
     }
 
     private void initGameObjects() {
-        playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 70, 6,
+        playerSpaceShip = new PlayerSpaceShip((float)WORLD_WIDTH / 2F, (float)WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 1F, 4, 75, 0.2F,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
         enemySpaceShip = new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
@@ -144,7 +144,7 @@ public class GameScreen implements Screen {
         leftLimit = -playerSpaceShip.boundingBox.x;
         downLimit = -playerSpaceShip.boundingBox.y;
         rightLimit = WORLD_WIDTH - playerSpaceShip.boundingBox.x - playerSpaceShip.boundingBox.width;
-        upLimit = WORLD_HEIGHT - (WORLD_HEIGHT / 3) - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
+        upLimit = (float)WORLD_HEIGHT - ((float)WORLD_HEIGHT / 3) - playerSpaceShip.boundingBox.y - playerSpaceShip.boundingBox.height;
 
         float movement = playerSpaceShip.movementSpeed * deltaTime;
 
