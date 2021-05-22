@@ -92,7 +92,7 @@ public class GameScreen implements Screen {
         basicLaserTextureRegion = textureAtlas.findRegion("BulletBlue");
         enemyLaserTextureRegion = textureAtlas.findRegion("BulletRed");
 
-        explosionTextureRegion = textureAtlas.findRegion("Explosion");
+        explosionTextureRegion = textureAtlas.findRegion("Explosion2");
     }
 
     private void initGameObjects() {
@@ -245,7 +245,7 @@ public class GameScreen implements Screen {
                 EnemySpaceShip enemySpaceShip = enemySpaceShipListIterator.next();
                 if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
                     if (enemySpaceShip.hitAndCheckDestroyed(laserBullet)) {
-                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 0.5F));
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 1F));
                         enemySpaceShipListIterator.remove();
                     }
                     laserIterator.remove();

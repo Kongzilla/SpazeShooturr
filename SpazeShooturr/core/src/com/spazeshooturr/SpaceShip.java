@@ -52,7 +52,7 @@ public abstract class SpaceShip {
                      float laserWidth, float laserHeight,
                      float laserMovementSpeed, float timeBetweenShots,
                      TextureRegion shipTextureRegion, TextureRegion shieldTextureRegion,
-                     TextureRegion laserTextureRegion) {
+                     TextureRegion laserTextureRegion, float hitboxFactor) {
         this.movementSpeed = movementSpeed;
         this.shield = shield;
 
@@ -65,12 +65,20 @@ public abstract class SpaceShip {
         this.shieldTextureRegion = shieldTextureRegion;
         this.laserTextureRegion = laserTextureRegion;
 
+        this.resizedHitboxFactor = hitboxFactor;
         this.resizedWidth = width * resizedFactor;
         this.resizedHeight = height * resizedFactor;
         this.resizedHitboxWidth = width * resizedHitboxFactor;
         this.resizedHitboxHeight = height * resizedHitboxFactor;
 
         this.drawingBox = new Rectangle(xCenter - width/2, yCenter - height/2, width, height);
+        this.boundingBox = new Rectangle(getResizedXHitbox(), getResizedYHitbox(), resizedHitboxWidth, resizedHitboxHeight);
+    }
+
+    protected void setHitboxFactor(float newFactor) {
+        resizedHitboxFactor = newFactor;
+        this.resizedHitboxWidth =  drawingBox.width * resizedHitboxFactor;
+        this.resizedHitboxHeight = drawingBox.height * resizedHitboxFactor;
         this.boundingBox = new Rectangle(getResizedXHitbox(), getResizedYHitbox(), resizedHitboxWidth, resizedHitboxHeight);
     }
 

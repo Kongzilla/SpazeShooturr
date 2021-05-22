@@ -11,17 +11,30 @@ public class Explosion {
     private float explosionTimer;
 
     private Rectangle boundingBox;
+    private Rectangle resizedDrawingBox;
+
+    float resizedFactor = 1.5F;
+    float resizedWidth;
+    float resizedHeight;
+    protected float getResizedXPos() {
+        return boundingBox.x + ((boundingBox.width - resizedWidth) / 2F);
+    }
+    protected float getResizedYPos() {
+        return boundingBox.y + ((boundingBox.height - resizedHeight) / 2F);
+    }
 
     Explosion(TextureRegion textureRegion, Rectangle boundingBox, float totalAnimationTime) {
         this.boundingBox = boundingBox;
+        this.resizedWidth = boundingBox.width * resizedFactor;
+        this.resizedHeight = boundingBox.height * resizedFactor;
 
         // split texture
-        TextureRegion[][] textureRegion2D = TextureRegion.split(textureRegion.getTexture(), 32, 32);
+        TextureRegion[][] textureRegion2D = TextureRegion.split(textureRegion.getTexture(), 96, 96);
 
         // convert to 1D array
-        TextureRegion[] textureRegion1D = splitAnimationTextureTo1D(textureRegion2D, 6, 1);
+        TextureRegion[] textureRegion1D = splitAnimationTextureTo1D(textureRegion2D, 12, 1);
 
-        explosionAnimation = new Animation<TextureRegion>(totalAnimationTime / 6, textureRegion1D);
+        explosionAnimation = new Animation<TextureRegion>(totalAnimationTime / 12, textureRegion1D);
         explosionTimer = 0;
     }
 
@@ -31,8 +44,8 @@ public class Explosion {
 
     public void draw(SpriteBatch batch) {
         batch.draw(explosionAnimation.getKeyFrame(explosionTimer),
-                boundingBox.x, boundingBox.y,
-                boundingBox.width, boundingBox.height);
+                getResizedXPos(), getResizedYPos(),
+                resizedWidth, resizedHeight);
     }
 
     public boolean isFinished() {
