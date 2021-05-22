@@ -39,7 +39,7 @@ public class GameScreen implements Screen {
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
     private float backgroundMaxScrollingSpeed;
-    private float timeBetweenEnemySpawns = 2F;
+    private float timeBetweenEnemySpawns = 1.5F;
     private float enemySpawnTimer = 0;
 
     // world parameters
@@ -151,9 +151,8 @@ public class GameScreen implements Screen {
         enemySpawnTimer += deltaTime;
 
         if (enemySpawnTimer > timeBetweenEnemySpawns) {
-            enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
-                    1F, 4, 50, 1.3F,
-                    enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion));
+            enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 30, 2,
+                    1F, 4, 50, 1.2F,
                     enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion, 1F));
             enemySpawnTimer -= timeBetweenEnemySpawns;
         }
