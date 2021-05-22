@@ -89,10 +89,12 @@ public abstract class SpaceShip {
         return boundingBox.overlaps(otherRectangle);
     }
 
-    public void hit(LaserBullet laser) {
+    public boolean hitAndCheckDestroyed(LaserBullet laser) {
         if (shield > 0) {
             --shield;
+            return false;
         }
+        return true;
     }
 
     public void translate(float xChange, float yChange) {

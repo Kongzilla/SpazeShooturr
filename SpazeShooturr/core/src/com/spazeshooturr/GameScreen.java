@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -32,7 +33,8 @@ public class GameScreen implements Screen {
 
     private TextureRegion playerShipTextureRegion, enemyShipTextureRegion,
             playerShieldTextureRegion, enemyShieldTextureRegion,
-            basicLaserTextureRegion, enemyLaserTextureRegion;
+            basicLaserTextureRegion, enemyLaserTextureRegion,
+            explosionTextureRegion;
 
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
@@ -50,6 +52,7 @@ public class GameScreen implements Screen {
     private LinkedList<EnemySpaceShip> enemySpaceShipList;
     private LinkedList<LaserBullet> playerLaserList;
     private LinkedList<LaserBullet> enemyLaserList;
+    private LinkedList<Explosion> explosionList;
 
     GameScreen() {
 
@@ -88,6 +91,8 @@ public class GameScreen implements Screen {
 
         basicLaserTextureRegion = textureAtlas.findRegion("BulletBlue");
         enemyLaserTextureRegion = textureAtlas.findRegion("BulletRed");
+
+        explosionTextureRegion = textureAtlas.findRegion("Explosion");
     }
 
     private void initGameObjects() {
@@ -98,6 +103,7 @@ public class GameScreen implements Screen {
 
         playerLaserList = new LinkedList<>();
         enemyLaserList = new LinkedList<>();
+        explosionList = new LinkedList<>();
     }
 
     @Override
@@ -134,6 +140,9 @@ public class GameScreen implements Screen {
 
         // collisions
         detectCollisions();
+
+        // explosions
+        updateAndRenderExplosions(deltaTime);
 
         batch.end();
     }
@@ -234,7 +243,10 @@ public class GameScreen implements Screen {
             while (enemySpaceShipListIterator.hasNext()) {
                 EnemySpaceShip enemySpaceShip = enemySpaceShipListIterator.next();
                 if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
-                    enemySpaceShip.hit(laserBullet);
+                    if (enemySpaceShip.hitAndCheckDestroyed(laserBullet)) {
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 0.5F));
+                        enemySpaceShipListIterator.remove();
+                    }
                     laserIterator.remove();
                     break;
                 }
@@ -246,11 +258,25 @@ public class GameScreen implements Screen {
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
             if (playerSpaceShip.intersects(laserBullet.boundingBox)) {
-                playerSpaceShip.hit(laserBullet);
+                playerSpaceShip.hitAndCheckDestroyed(laserBullet);
                 laserIterator.remove();
             }
         }
 
+    }
+
+    private void updateAndRenderExplosions(float deltaTime) {
+        ListIterator<Explosion> explosionListIterator = explosionList.listIterator();
+        while (explosionListIterator.hasNext()) {
+            Explosion explosion = explosionListIterator.next();
+            explosion.update(deltaTime);
+            if (explosion.isFinished()) {
+                explosionListIterator.remove();
+            }
+            else {
+                explosion.draw(batch);
+            }
+        }
     }
 
     private void renderLasers(float deltaTime) {
