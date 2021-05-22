@@ -44,8 +44,8 @@ public class GameScreen implements Screen {
     private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
 
     // game objects
-    private SpaceShip playerSpaceShip;
-    private SpaceShip enemySpaceShip;
+    private PlayerSpaceShip playerSpaceShip;
+    private EnemySpaceShip enemySpaceShip;
     private LinkedList<LaserBullet> playerLaserList;
     private LinkedList<LaserBullet> enemyLaserList;
 
@@ -92,8 +92,8 @@ public class GameScreen implements Screen {
         playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT / 4,7, 7, 70, 6,
                 1F, 4, 75, 0.2F,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
-        enemySpaceShip = new EnemySpaceShip(WORLD_WIDTH / 2, WORLD_HEIGHT * 3 / 4,7, 7, 20, 2,
-                1F, 4, 50, 0.7F,
+        enemySpaceShip = new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
+                1F, 4, 50, 1F,
                 enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion);
         playerLaserList = new LinkedList<>();
         enemyLaserList = new LinkedList<>();
@@ -109,6 +109,8 @@ public class GameScreen implements Screen {
         batch.begin();
 
         detectInput(deltaTime);
+
+        moveEnemies(deltaTime);
 
         playerSpaceShip.update(deltaTime);
         enemySpaceShip.update(deltaTime);
@@ -190,6 +192,26 @@ public class GameScreen implements Screen {
                 playerSpaceShip.translate(xMove, yMove);
             }
         }
+    }
+
+    private void moveEnemies(float deltaTime) {
+        float leftLimit, rightLimit, upLimit, downLimit;
+        leftLimit = -enemySpaceShip.boundingBox.x;
+        downLimit = (float)WORLD_HEIGHT / 2 - enemySpaceShip.boundingBox.y;
+        rightLimit = (float)WORLD_WIDTH - enemySpaceShip.boundingBox.x - enemySpaceShip.boundingBox.width;
+        upLimit = (float)WORLD_HEIGHT - enemySpaceShip.boundingBox.y - enemySpaceShip.boundingBox.height;
+
+        float movement = enemySpaceShip.movementSpeed * deltaTime;
+
+        float xMove = enemySpaceShip.getDirectionVector().x * movement;
+        float yMove = enemySpaceShip.getDirectionVector().y * movement;
+
+        if (xMove > 0) xMove = Math.min(xMove, rightLimit);
+        else xMove = Math.max(xMove, leftLimit);
+        if (yMove > 0) yMove = Math.min(yMove, upLimit);
+        else yMove = Math.max(yMove, downLimit);
+
+        enemySpaceShip.translate(xMove, yMove);
     }
 
     private void detectCollisions() {
