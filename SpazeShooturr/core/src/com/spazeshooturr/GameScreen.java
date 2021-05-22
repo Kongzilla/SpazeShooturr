@@ -190,6 +190,7 @@ public class GameScreen implements Screen {
             // convert to world position
             Vector2 touchpoint = new Vector2(xTouchPixels, yTouchPixels);
             touchpoint = viewport.unproject(touchpoint);
+            touchpoint.y += playerSpaceShip.drawingBox.height;
 
             // calculate x and y differences
             Vector2 playerShipCenter = new Vector2(playerSpaceShip.drawingBox.x + playerSpaceShip.drawingBox.width / 2,
