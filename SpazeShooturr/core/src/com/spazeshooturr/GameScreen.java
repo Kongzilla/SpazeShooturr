@@ -314,6 +314,9 @@ public class GameScreen implements Screen {
                 {
                     playerSpaceShip.shield = 6;
                     --playerSpaceShip.lives;
+                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
+                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
+                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
                 }
                 laserIterator.remove();
             }
