@@ -63,7 +63,17 @@ public class GameScreen implements Screen {
     private int score = 0;
     BitmapFont font;
     float hudVerticalMargin, hudLeftX, hudRightX, hudCentreX, hudRow1Y, hudRow2Y, hudSectionWidth;
+    int nbEnemiesDestroyed = 0;
+    float enemySpawnTimeAccelerationFactor = 0.9F;
+    float playerLaserMovementSpeed = 100;
+    float playerTimeBetweenShots = 0.2F;
+    float enemyTimeBetweenShots = 1.2F;
     int baseScore = 50;
+    float scoreBonusFactor = 1.2F;
+    float playerBonusFactor = 1.05F;
+    int nbEnemiesToDestroy = 10;
+    int maxEnemiesOnScreen = 15;
+
     GameScreen() {
 
         camera = new OrthographicCamera();
@@ -131,8 +141,8 @@ public class GameScreen implements Screen {
     }
 
     private void initGameObjects() {
-                1F, 4, 100, 0.2F,
         playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2F,WORLD_HEIGHT / 4F,7, 7, 70, 6,
+                1F, 4, playerLaserMovementSpeed, playerTimeBetweenShots,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
         enemySpaceShipList = new LinkedList<>();
 
@@ -200,9 +210,9 @@ public class GameScreen implements Screen {
     private void spawnEnemyShips(float deltaTime) {
         enemySpawnTimer += deltaTime;
 
-        if (enemySpawnTimer > timeBetweenEnemySpawns) {
-                    1F, 4, 50, 1.2F,
+        if (enemySpawnTimer > timeBetweenEnemySpawns && enemySpaceShipList.size() < maxEnemiesOnScreen) {
             enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, WORLD_HEIGHT * 3F / 4F,7, 7, 30, 2,
+                    1F, 4, 50, enemyTimeBetweenShots,
                     enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion, 1F));
             enemySpawnTimer -= timeBetweenEnemySpawns;
         }
@@ -296,6 +306,17 @@ public class GameScreen implements Screen {
                 if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
                     if (enemySpaceShip.hitAndCheckDestroyed(laserBullet)) {
                         explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 1F));
+                        nbEnemiesDestroyed += 1;
+                        if (nbEnemiesDestroyed % nbEnemiesToDestroy == 0) {
+                            timeBetweenEnemySpawns *= enemySpawnTimeAccelerationFactor;
+                            baseScore *= scoreBonusFactor;
+                            playerSpaceShip.setLaserMovementSpeed(playerLaserMovementSpeed *= playerBonusFactor);
+                            playerSpaceShip.setTimeBetweenShots(playerTimeBetweenShots /= playerBonusFactor);
+                            nbEnemiesToDestroy *= scoreBonusFactor;
+                            if (enemySpaceShipList.size() == maxEnemiesOnScreen) {
+                                enemyTimeBetweenShots /= playerBonusFactor;
+                            }
+                        }
                         enemySpaceShipListIterator.remove();
                         score += baseScore;
                     }

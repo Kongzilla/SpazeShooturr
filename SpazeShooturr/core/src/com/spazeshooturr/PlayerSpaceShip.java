@@ -17,6 +17,14 @@ public class PlayerSpaceShip extends SpaceShip {
         lives = 3;
     }
 
+    public void setLaserMovementSpeed(float laserMovementSpeed) {
+        this.laserMovementSpeed = laserMovementSpeed;
+    }
+
+    public void setTimeBetweenShots(float timeBetwwenShots) {
+        this.timeBetweenShots = timeBetwwenShots;
+    }
+
     @Override
     public LaserBullet[] fireLasers() {
         LaserBullet[] laserBullet = new LaserBullet[2];
