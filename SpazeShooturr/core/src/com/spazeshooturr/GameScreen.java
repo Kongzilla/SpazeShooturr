@@ -37,6 +37,8 @@ public class GameScreen implements Screen {
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
     private float backgroundMaxScrollingSpeed;
+    private float timeBetweenEnemySpawns = 2F;
+    private float enemySpawnTimer = 0;
 
     // world parameters
     private final int WORLD_WIDTH = 72;
@@ -45,7 +47,7 @@ public class GameScreen implements Screen {
 
     // game objects
     private PlayerSpaceShip playerSpaceShip;
-    private EnemySpaceShip enemySpaceShip;
+    private LinkedList<EnemySpaceShip> enemySpaceShipList;
     private LinkedList<LaserBullet> playerLaserList;
     private LinkedList<LaserBullet> enemyLaserList;
 
@@ -92,9 +94,8 @@ public class GameScreen implements Screen {
         playerSpaceShip = new PlayerSpaceShip((float)WORLD_WIDTH / 2F, (float)WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 1F, 4, 75, 0.2F,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
-        enemySpaceShip = new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
-                1F, 4, 50, 1F,
-                enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion);
+        enemySpaceShipList = new LinkedList<>();
+
         playerLaserList = new LinkedList<>();
         enemyLaserList = new LinkedList<>();
     }
@@ -108,18 +109,22 @@ public class GameScreen implements Screen {
     public void render(float deltaTime) {
         batch.begin();
 
-        detectInput(deltaTime);
-
-        moveEnemies(deltaTime);
-
-        playerSpaceShip.update(deltaTime);
-        enemySpaceShip.update(deltaTime);
-
         // scrolling background
         renderBackground(deltaTime);
 
-        // enemy ships
-        enemySpaceShip.draw(batch);
+        detectInput(deltaTime);
+        playerSpaceShip.update(deltaTime);
+
+        spawnEnemyShips(deltaTime);
+
+        ListIterator<EnemySpaceShip> enemyShipListIterator = enemySpaceShipList.listIterator();
+
+        while (enemyShipListIterator.hasNext()) {
+            EnemySpaceShip enemySpaceShip = enemyShipListIterator.next();
+            moveEnemies(enemySpaceShip, deltaTime);
+            enemySpaceShip.update(deltaTime);
+            enemySpaceShip.draw(batch);
+        }
 
         // player ships
         playerSpaceShip.draw(batch);
@@ -133,13 +138,18 @@ public class GameScreen implements Screen {
         batch.end();
     }
 
+    private void spawnEnemyShips(float deltaTime) {
+        enemySpawnTimer += deltaTime;
+
+        if (enemySpawnTimer > timeBetweenEnemySpawns) {
+            enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, (float)WORLD_HEIGHT * 3F / 4F,7, 7, 20, 2,
+                    1F, 4, 50, 1.3F,
+                    enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion));
+            enemySpawnTimer -= timeBetweenEnemySpawns;
+        }
+    }
+
     private void detectInput(float deltaTime) {
-        // keyboard input
-
-        // max move distance
-
-        // check keys
-
         float leftLimit, rightLimit, upLimit, downLimit;
         leftLimit = -playerSpaceShip.boundingBox.x;
         downLimit = -playerSpaceShip.boundingBox.y;
@@ -194,7 +204,7 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void moveEnemies(float deltaTime) {
+    private void moveEnemies(EnemySpaceShip enemySpaceShip, float deltaTime) {
         float leftLimit, rightLimit, upLimit, downLimit;
         leftLimit = -enemySpaceShip.boundingBox.x;
         downLimit = (float)WORLD_HEIGHT / 2 - enemySpaceShip.boundingBox.y;
@@ -219,9 +229,15 @@ public class GameScreen implements Screen {
         ListIterator<LaserBullet> laserIterator = playerLaserList.listIterator();
         while(laserIterator.hasNext()) {
             LaserBullet laserBullet = laserIterator.next();
-            if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
-                enemySpaceShip.hit(laserBullet);
-                laserIterator.remove();
+
+            ListIterator<EnemySpaceShip> enemySpaceShipListIterator = enemySpaceShipList.listIterator();
+            while (enemySpaceShipListIterator.hasNext()) {
+                EnemySpaceShip enemySpaceShip = enemySpaceShipListIterator.next();
+                if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
+                    enemySpaceShip.hit(laserBullet);
+                    laserIterator.remove();
+                    break;
+                }
             }
         }
 
@@ -244,10 +260,15 @@ public class GameScreen implements Screen {
                 playerLaserList.add(laserBullet);
             }
         }
-        if (enemySpaceShip.canFireLaser()) {
-            LaserBullet[] lasers = enemySpaceShip.fireLasers();
-            for (LaserBullet laserBullet: lasers) {
-                enemyLaserList.add(laserBullet);
+
+        ListIterator<EnemySpaceShip> enemySpaceShipListIterator = enemySpaceShipList.listIterator();
+        while (enemySpaceShipListIterator.hasNext()) {
+            EnemySpaceShip enemySpaceShip = enemySpaceShipListIterator.next();
+            if (enemySpaceShip.canFireLaser()) {
+                LaserBullet[] lasers = enemySpaceShip.fireLasers();
+                for (LaserBullet laserBullet: lasers) {
+                    enemyLaserList.add(laserBullet);
+                }
             }
         }
 
