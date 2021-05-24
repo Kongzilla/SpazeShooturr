@@ -27,10 +27,18 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            applicationVariants.all { variant ->
+                variant.outputs.all {
+                    def currentFile = new File(outputFileName)
+                    def filename = currentFile.getName()
+                    logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${filename}")
+                    logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${currentFile.getAbsolutePath()}")
+                    outputFileName = "../../../../../build/outputs/apk/${filename}"
+                }
+            }
         }
     }
 }
-
 
 // called every time gradle gets executed, takes the native dependencies of
 // the natives configuration, and extracts them to the proper libs/ folders
