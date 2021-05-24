@@ -84,6 +84,8 @@ public class GameScreen implements Screen {
 
         batch = new SpriteBatch();
         prepareHUD();
+
+        SoundPlayer.level1(true);
     }
 
     private void prepareHUD() {
@@ -306,6 +308,7 @@ public class GameScreen implements Screen {
                 if (enemySpaceShip.intersects(laserBullet.boundingBox)) {
                     if (enemySpaceShip.hitAndCheckDestroyed(laserBullet)) {
                         explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 1F));
+                        SoundPlayer.enemyShipDown();
                         nbEnemiesDestroyed += 1;
                         if (nbEnemiesDestroyed % nbEnemiesToDestroy == 0) {
                             timeBetweenEnemySpawns *= enemySpawnTimeAccelerationFactor;
@@ -335,9 +338,17 @@ public class GameScreen implements Screen {
                 {
                     playerSpaceShip.shield = 6;
                     --playerSpaceShip.lives;
+                    SoundPlayer.playerShipDown();
                     explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
                     explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
                     explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
+                }
+                else {
+                    if (playerSpaceShip.shield != 0) {
+                        SoundPlayer.playerShieldDamage();
+                    } else {
+                        SoundPlayer.playerShieldDown();
+                    }
                 }
                 laserIterator.remove();
             }
@@ -364,6 +375,7 @@ public class GameScreen implements Screen {
             LaserBullet[] lasers = playerSpaceShip.fireLasers();
             for (LaserBullet laserBullet: lasers) {
                 playerLaserList.add(laserBullet);
+                SoundPlayer.playerShooting();
             }
         }
 
@@ -444,6 +456,6 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-
+        SoundPlayer.dispose();
     }
 }
