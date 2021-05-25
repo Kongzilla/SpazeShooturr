@@ -33,7 +33,9 @@ android {
                 variant.outputs.all {
                     def currentFile = new File(outputFileName)
                     def filename = currentFile.getName()
-                    def folders = currentFile.getAbsolutePath().split('\\\\')
+                    logger.info("KONGZYLLA DEBUG : ${filename}")
+                    logger.info("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
+                    def folders = currentFile.getAbsolutePath().split('/')
                     def lastFolder = folders[folders.length - 2]
                     outputFileName = "../../../../../build/outputs/${lastFolder}/${filename}"
                 }
