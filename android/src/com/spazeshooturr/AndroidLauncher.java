@@ -15,7 +15,7 @@ public class AndroidLauncher extends AndroidApplication {
 		super.onCreate(savedInstanceState);
 		AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
 		initialize(new SpazeShooturr(), config);
-		AppCenter.start(getApplication(), "14e5f70c-1abf-473d-89af-93a3eddcb854",
+		AppCenter.start(getApplication(), "1469fbf9-001b-4ddd-8929-199071b12f3a",
 				Analytics.class, Crashes.class);
 	}
 }
