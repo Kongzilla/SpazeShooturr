@@ -37,37 +37,6 @@ android {
                 }
             }
         }
-        appcenter {
-            applicationVariants.all { variant ->
-                variant.outputs.all {
-                    def currentFile = new File(outputFileName)
-                    def filename = currentFile.getName()
-                    logger.lifecycle("KONGZYLLA DEBUG : ${filename}")
-                    logger.lifecycle("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
-                    outputFileName = "../../../../../build/outputs/apk/${filename}"
-                }
-            }
-        }
-    }
-}
-
-
-// Store the parameters you want to pass the texturePacker here...
-project.ext.texturePacker = [ "android/assets/sprites", "android/assets/spritesAtlas", "spazeShooturrSprites" ]
-
-// Import the texture packer
-import com.badlogic.gdx.tools.texturepacker.TexturePacker
-
-// Add a new task that packs the textures for you
-task texturePacker {
-    doLast {
-        if (project.ext.has('texturePacker')) {
-            TexturePacker.Settings settings = new TexturePacker.Settings()
-            settings.maxHeight = 4096;
-            settings.maxWidth = 4096;
-            logger.info "Calling TexturePacker: "+texturePacker
-            TexturePacker.process(settings, texturePacker[0], texturePacker[1], texturePacker[2])
-        }
     }
 }
 
