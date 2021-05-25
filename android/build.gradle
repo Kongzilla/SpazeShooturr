@@ -27,6 +27,15 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            applicationVariants.all { variant ->
+                variant.outputs.all {
+                    def currentFile = new File(outputFileName)
+                    def filename = currentFile.getName()
+                    logger.debug("KONGZYLLA DEBUG RELEASE : ${filename}")
+                    logger.debug("KONGZYLLA DEBUG RELEASE : ${currentFile.getAbsolutePath()}")
+                    outputFileName = "../../../../../build/outputs/apk/${filename}"
+                }
+            }
         }
         appcenter {
             applicationVariants.all { variant ->
@@ -34,12 +43,8 @@ android {
                     def currentFile = new File(outputFileName)
                     def filename = currentFile.getName()
                     logger.debug("KONGZYLLA DEBUG : ${filename}")
-                    logger.lifecycle("KONGZYLLA DEBUG : ${filename}")
                     logger.debug("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
-                    logger.lifecycle("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
-                    def folders = currentFile.getAbsolutePath().split('/')
-                    def lastFolder = folders[folders.length - 2]
-                    outputFileName = "../../../../../build/outputs/${lastFolder}/${filename}"
+                    outputFileName = "../../../../../build/outputs/apk/${filename}"
                 }
             }
         }
