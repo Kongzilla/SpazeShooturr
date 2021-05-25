@@ -31,8 +31,8 @@ android {
                 variant.outputs.all {
                     def currentFile = new File(outputFileName)
                     def filename = currentFile.getName()
-                    logger.debug("KONGZYLLA DEBUG RELEASE : ${filename}")
-                    logger.debug("KONGZYLLA DEBUG RELEASE : ${currentFile.getAbsolutePath()}")
+                    logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${filename}")
+                    logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${currentFile.getAbsolutePath()}")
                     outputFileName = "../../../../../build/outputs/apk/${filename}"
                 }
             }
@@ -42,8 +42,8 @@ android {
                 variant.outputs.all {
                     def currentFile = new File(outputFileName)
                     def filename = currentFile.getName()
-                    logger.debug("KONGZYLLA DEBUG : ${filename}")
-                    logger.debug("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
+                    logger.lifecycle("KONGZYLLA DEBUG : ${filename}")
+                    logger.lifecycle("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
                     outputFileName = "../../../../../build/outputs/apk/${filename}"
                 }
             }
