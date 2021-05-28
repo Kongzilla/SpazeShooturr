@@ -47,19 +47,19 @@ task copyAndroidNatives {
     doFirst {
         logger.lifecycle("KONGZYLLA DEBUG : task copyAndroidNatives");
 
-        file("lib64/armeabi/").mkdirs()
-        file("lib64/armeabi-v7a/").mkdirs()
-        file("lib64/arm64-v8a/").mkdirs()
-        file("lib64/x86_64/").mkdirs()
-        file("lib64/x86/").mkdirs()
+        file("libs/armeabi/").mkdirs()
+        file("libs/armeabi-v7a/").mkdirs()
+        file("libs/arm64-v8a/").mkdirs()
+        file("libs/x86_64/").mkdirs()
+        file("libs/x86/").mkdirs()
 
         configurations.natives.copy().files.each { jar ->
             def outputDir = null
-            if (jar.name.endsWith("natives-arm64-v8a.jar")) outputDir = file("lib64/arm64-v8a")
-            if (jar.name.endsWith("natives-armeabi-v7a.jar")) outputDir = file("lib64/armeabi-v7a")
-            if(jar.name.endsWith("natives-armeabi.jar")) outputDir = file("lib64/armeabi")
-            if(jar.name.endsWith("natives-x86_64.jar")) outputDir = file("lib64/x86_64")
-            if(jar.name.endsWith("natives-x86.jar")) outputDir = file("lib64/x86")
+            if (jar.name.endsWith("natives-arm64-v8a.jar")) outputDir = file("libs/arm64-v8a")
+            if (jar.name.endsWith("natives-armeabi-v7a.jar")) outputDir = file("libs/armeabi-v7a")
+            if(jar.name.endsWith("natives-armeabi.jar")) outputDir = file("libs/armeabi")
+            if(jar.name.endsWith("natives-x86_64.jar")) outputDir = file("libs/x86_64")
+            if(jar.name.endsWith("natives-x86.jar")) outputDir = file("libs/x86")
             if(outputDir != null) {
                 logger.lifecycle("KONGZYLLA DEBUG copyAndroidNatives : copying ${outputDir.toString()}");
                 copy {
