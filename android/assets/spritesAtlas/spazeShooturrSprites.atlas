@@ -1,0 +1,146 @@
+
+spazeShooturrSprites.png
+size: 4096, 4096
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+BulletBlue
+  rotate: false
+  xy: 3248, 3266
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
+BulletGreen
+  rotate: false
+  xy: 3900, 3918
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
+BulletPurple
+  rotate: false
+  xy: 1356, 169
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
+BulletRed
+  rotate: false
+  xy: 2039, 672
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
+DarkBackgroundFilter
+  rotate: false
+  xy: 2, 2966
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+DarkBackgroundFilterLight
+  rotate: false
+  xy: 2, 1884
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+EnemySpaceShip
+  rotate: false
+  xy: 1356, 299
+  size: 681, 501
+  orig: 681, 501
+  offset: 0, 0
+  index: -1
+Explosion
+  rotate: false
+  xy: 2818, 2932
+  size: 192, 32
+  orig: 192, 32
+  offset: 0, 0
+  index: -1
+Explosion2
+  rotate: false
+  xy: 2, 2
+  size: 1152, 96
+  orig: 1152, 96
+  offset: 0, 0
+  index: -1
+ShieldBlue
+  rotate: false
+  xy: 2166, 2314
+  size: 650, 650
+  orig: 650, 650
+  offset: 0, 0
+  index: -1
+ShieldEnemyRed
+  rotate: false
+  xy: 2, 100
+  size: 700, 700
+  orig: 700, 700
+  offset: 0, 0
+  index: -1
+ShieldGreen
+  rotate: false
+  xy: 3248, 3396
+  size: 650, 650
+  orig: 650, 650
+  offset: 0, 0
+  index: -1
+ShieldPurple
+  rotate: false
+  xy: 704, 150
+  size: 650, 650
+  orig: 650, 650
+  offset: 0, 0
+  index: -1
+SpaceShip
+  rotate: false
+  xy: 2166, 1783
+  size: 577, 529
+  orig: 577, 529
+  offset: 0, 0
+  index: -1
+StarBackground00
+  rotate: false
+  xy: 1084, 2966
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+StarBackground01
+  rotate: false
+  xy: 2, 802
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+StarBackground02
+  rotate: false
+  xy: 1084, 1884
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+StarBackground03
+  rotate: false
+  xy: 2166, 2966
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+StarBackground04
+  rotate: false
+  xy: 1084, 802
+  size: 1080, 1080
+  orig: 1080, 1080
+  offset: 0, 0
+  index: -1
+YellowBullet
+  rotate: false
+  xy: 2166, 1653
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
