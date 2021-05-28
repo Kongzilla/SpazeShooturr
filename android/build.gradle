@@ -22,17 +22,46 @@ android {
         targetSdkVersion 30
         versionCode 1
         versionName "1.0"
+        applicationIdSuffix 'SpaceShooturr'
     }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            applicationIdSuffix 'SpazeShooturr_release'
             applicationVariants.all { variant ->
                 variant.outputs.all {
                     def currentFile = new File(outputFileName)
                     def filename = currentFile.getName()
                     logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${filename}")
                     logger.lifecycle("KONGZYLLA DEBUG RELEASE : ${currentFile.getAbsolutePath()}")
+                    outputFileName = "../../../../../build/outputs/apk/${filename}"
+                }
+            }
+        }
+        debug {
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            applicationIdSuffix 'SpazeShooturr_debug'
+            applicationVariants.all { variant ->
+                variant.outputs.all {
+                    def currentFile = new File(outputFileName)
+                    def filename = currentFile.getName()
+                    logger.lifecycle("KONGZYLLA DEBUG : ${filename}")
+                    logger.lifecycle("KONGZYLLA DEBUG : ${currentFile.getAbsolutePath()}")
+                    outputFileName = "../../../../../build/outputs/apk/${filename}"
+                }
+            }
+        }
+        develop {
+            minifyEnabled true
+            applicationIdSuffix 'SpazeShooturr_develop'
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            applicationVariants.all { variant ->
+                variant.outputs.all {
+                    def currentFile = new File(outputFileName)
+                    def filename = currentFile.getName()
+                    logger.lifecycle("KONGZYLLA DEBUG DEVELOP : ${filename}")
+                    logger.lifecycle("KONGZYLLA DEBUG DEVELOP : ${currentFile.getAbsolutePath()}")
                     outputFileName = "../../../../../build/outputs/apk/${filename}"
                 }
             }
