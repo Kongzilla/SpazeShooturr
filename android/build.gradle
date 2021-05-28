@@ -40,6 +40,26 @@ android {
     }
 }
 
+// Store the parameters you want to pass the texturePacker here...
+project.ext.texturePacker = [ "android/assets/sprites", "android/assets/spritesAtlas", "spazeShooturrSprites" ]
+
+// Import the texture packer
+import com.badlogic.gdx.tools.texturepacker.TexturePacker
+
+// Add a new task that packs the textures for you
+task texturePacker {
+    doLast {
+        logger.lifecycle("KONGZYLLA DEBUG : task texturePacker");
+        if (project.ext.has('texturePacker')) {
+            TexturePacker.Settings settings = new TexturePacker.Settings()
+            settings.maxHeight = 4096;
+            settings.maxWidth = 4096;
+            logger.info "Calling TexturePacker: "+texturePacker
+            TexturePacker.process(settings, texturePacker[0], texturePacker[1], texturePacker[2])
+        }
+    }
+}
+
 // called every time gradle gets executed, takes the native dependencies of
 // the natives configuration, and extracts them to the proper libs/ folders
 // so they get packed with the APK.
