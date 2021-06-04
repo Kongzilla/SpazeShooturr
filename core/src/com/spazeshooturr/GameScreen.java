@@ -307,17 +307,10 @@ public class GameScreen implements Screen {
                         SoundPlayer.enemyShipDown();
                         nbEnemiesDestroyed += 1;
                         if (nbEnemiesDestroyed % gameSettings.nbEnemiesToDestroy == 0) {
-                            gameSettings.timeBetweenEnemySpawns *= gameSettings.enemySpawnTimeAccelerationFactor;
-                            gameSettings.baseScore *= gameSettings.scoreBonusFactor;
-                            playerSpaceShip.setLaserMovementSpeed(gameSettings.playerLaserMovementSpeed *= gameSettings.playerBonusFactor);
-                            playerSpaceShip.setTimeBetweenShots(gameSettings.playerTimeBetweenShots /= gameSettings.playerBonusFactor);
-                            gameSettings.nbEnemiesToDestroy *= gameSettings.scoreBonusFactor;
-                            if (enemySpaceShipList.size() == gameSettings.maxEnemiesOnScreen) {
-                                gameSettings.enemyTimeBetweenShots /= gameSettings.playerBonusFactor;
-                            }
+                            increaseDifficulty();
                         }
                         enemySpaceShipListIterator.remove();
-                        score += gameSettings.baseScore;
+                        score += gameSettings.scoreKillValue;
                     }
                     laserIterator.remove();
                     break;
@@ -350,6 +343,17 @@ public class GameScreen implements Screen {
             }
         }
 
+    }
+
+    private void increaseDifficulty() {
+        gameSettings.increaseTimeBetweenEnemySpawns();
+        gameSettings.increaseScoreKillValue();
+        playerSpaceShip.setLaserMovementSpeed(gameSettings.increasePlayerLaserMovementSpeed());
+        playerSpaceShip.setTimeBetweenShots(gameSettings.increasePlayerTimeBetweenShots());
+        gameSettings.increaseNbEnemiesToDestroy();
+        if (enemySpaceShipList.size() == gameSettings.maxEnemiesOnScreen) {
+            gameSettings.increaseEnemyTimeBetweenShots();
+        }
     }
 
     private void updateAndRenderExplosions(float deltaTime) {
