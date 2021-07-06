@@ -44,13 +44,13 @@ public class GameScreen implements Screen {
     // timing
     private float[] backgroundOffsets = {0, 0, 0, 0, 0};
     private float backgroundMaxScrollingSpeed;
-    private float timeBetweenEnemySpawns = 1.5F;
     private float enemySpawnTimer = 0;
 
     // world parameters
     private final float WORLD_HEIGHT = 128;
     private final float WORLD_WIDTH = Gdx.graphics.getWidth() * WORLD_HEIGHT / Gdx.graphics.getHeight();;
     private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
+    private GameSettings gameSettings;
 
     // game objects
     private PlayerSpaceShip playerSpaceShip;
@@ -61,24 +61,16 @@ public class GameScreen implements Screen {
 
     // game data
     private int score = 0;
+    private int nbEnemiesDestroyed = 0;
     BitmapFont font;
     float hudVerticalMargin, hudLeftX, hudRightX, hudCentreX, hudRow1Y, hudRow2Y, hudSectionWidth;
-    int nbEnemiesDestroyed = 0;
-    float enemySpawnTimeAccelerationFactor = 0.9F;
-    float playerLaserMovementSpeed = 100;
-    float playerTimeBetweenShots = 0.2F;
-    float enemyTimeBetweenShots = 1.2F;
-    int baseScore = 50;
-    float scoreBonusFactor = 1.2F;
-    float playerBonusFactor = 1.05F;
-    int nbEnemiesToDestroy = 10;
-    int maxEnemiesOnScreen = 15;
 
     GameScreen() {
 
         camera = new OrthographicCamera();
         viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
 
+        initGameSettings();
         initTextures();
         initGameObjects();
 
@@ -86,6 +78,10 @@ public class GameScreen implements Screen {
         prepareHUD();
 
         SoundPlayer.level1(true);
+    }
+
+    private void initGameSettings() {
+        gameSettings = new GameSettings();
     }
 
     private void prepareHUD() {
@@ -144,7 +140,7 @@ public class GameScreen implements Screen {
 
     private void initGameObjects() {
         playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2F,WORLD_HEIGHT / 4F,7, 7, 70, 6,
-                1F, 4, playerLaserMovementSpeed, playerTimeBetweenShots,
+                1F, 4, gameSettings.playerLaserMovementSpeed, gameSettings.playerTimeBetweenShots,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
         enemySpaceShipList = new LinkedList<>();
 
@@ -212,11 +208,11 @@ public class GameScreen implements Screen {
     private void spawnEnemyShips(float deltaTime) {
         enemySpawnTimer += deltaTime;
 
-        if (enemySpawnTimer > timeBetweenEnemySpawns && enemySpaceShipList.size() < maxEnemiesOnScreen) {
+        if (enemySpawnTimer > gameSettings.timeBetweenEnemySpawns && enemySpaceShipList.size() < gameSettings.maxEnemiesOnScreen) {
             enemySpaceShipList.add(new EnemySpaceShip(SpazeShooturr.random.nextFloat() * (WORLD_WIDTH - 10) + 5, WORLD_HEIGHT * 3F / 4F,7, 7, 30, 2,
-                    1F, 4, 50, enemyTimeBetweenShots,
+                    1F, 4, 50, gameSettings.enemyTimeBetweenShots,
                     enemyShipTextureRegion, enemyShieldTextureRegion, enemyLaserTextureRegion, 1F));
-            enemySpawnTimer -= timeBetweenEnemySpawns;
+            enemySpawnTimer -= gameSettings.timeBetweenEnemySpawns;
         }
     }
 
@@ -310,18 +306,18 @@ public class GameScreen implements Screen {
                         explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(enemySpaceShip.boundingBox), 1F));
                         SoundPlayer.enemyShipDown();
                         nbEnemiesDestroyed += 1;
-                        if (nbEnemiesDestroyed % nbEnemiesToDestroy == 0) {
-                            timeBetweenEnemySpawns *= enemySpawnTimeAccelerationFactor;
-                            baseScore *= scoreBonusFactor;
-                            playerSpaceShip.setLaserMovementSpeed(playerLaserMovementSpeed *= playerBonusFactor);
-                            playerSpaceShip.setTimeBetweenShots(playerTimeBetweenShots /= playerBonusFactor);
-                            nbEnemiesToDestroy *= scoreBonusFactor;
-                            if (enemySpaceShipList.size() == maxEnemiesOnScreen) {
-                                enemyTimeBetweenShots /= playerBonusFactor;
+                        if (nbEnemiesDestroyed % gameSettings.nbEnemiesToDestroy == 0) {
+                            gameSettings.timeBetweenEnemySpawns *= gameSettings.enemySpawnTimeAccelerationFactor;
+                            gameSettings.baseScore *= gameSettings.scoreBonusFactor;
+                            playerSpaceShip.setLaserMovementSpeed(gameSettings.playerLaserMovementSpeed *= gameSettings.playerBonusFactor);
+                            playerSpaceShip.setTimeBetweenShots(gameSettings.playerTimeBetweenShots /= gameSettings.playerBonusFactor);
+                            gameSettings.nbEnemiesToDestroy *= gameSettings.scoreBonusFactor;
+                            if (enemySpaceShipList.size() == gameSettings.maxEnemiesOnScreen) {
+                                gameSettings.enemyTimeBetweenShots /= gameSettings.playerBonusFactor;
                             }
                         }
                         enemySpaceShipListIterator.remove();
-                        score += baseScore;
+                        score += gameSettings.baseScore;
                     }
                     laserIterator.remove();
                     break;
