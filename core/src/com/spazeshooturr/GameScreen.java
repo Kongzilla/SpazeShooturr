@@ -86,7 +86,7 @@ public class GameScreen implements Screen {
 
     private void prepareHUD() {
         // create bitmap font from otf
-        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/Azonix.otf"));
+        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal(ConstStrings.Font.Azonix));
         FreeTypeFontGenerator.FreeTypeFontParameter fontParameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
         fontParameter.size = 44;
         fontParameter.borderWidth = 4F;
@@ -110,32 +110,32 @@ public class GameScreen implements Screen {
 
     private void initTextures() {
         // set up the texture atlas
-        textureAtlas = new TextureAtlas("spritesAtlas/spazeShooturrSprites.atlas");
+        textureAtlas = new TextureAtlas(ConstStrings.Texture.AtlasPath);
 
         backgrounds = new TextureRegion[5];
-        backgrounds[0] = textureAtlas.findRegion("StarBackground00");
-        backgrounds[1] = textureAtlas.findRegion("StarBackground01");
-        backgrounds[2] = textureAtlas.findRegion("StarBackground02");
-        backgrounds[3] = textureAtlas.findRegion("StarBackground03");
-        backgrounds[4] = textureAtlas.findRegion("StarBackground04");
-        backgroundFilter = textureAtlas.findRegion("DarkBackgroundFilter");
-        backgroundFilterLight = textureAtlas.findRegion("DarkBackgroundFilterLight");
+        backgrounds[0] = textureAtlas.findRegion(ConstStrings.Texture.StarBg0);
+        backgrounds[1] = textureAtlas.findRegion(ConstStrings.Texture.StarBg1);
+        backgrounds[2] = textureAtlas.findRegion(ConstStrings.Texture.StarBg2);
+        backgrounds[3] = textureAtlas.findRegion(ConstStrings.Texture.StarBg3);
+        backgrounds[4] = textureAtlas.findRegion(ConstStrings.Texture.StarBg4);
+        backgroundFilter = textureAtlas.findRegion(ConstStrings.Texture.FilterBg);
+        backgroundFilterLight = textureAtlas.findRegion(ConstStrings.Texture.FilterBgLight);
 
         backgroundHeight = WORLD_HEIGHT * 2;
         backgroundMaxScrollingSpeed = WORLD_HEIGHT / 2;
 
         // spaceship textures
-        playerShipTextureRegion = textureAtlas.findRegion("SpaceShip");
-        enemyShipTextureRegion = textureAtlas.findRegion("EnemySpaceShip");
+        playerShipTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.SpaceShipPlayer1);
+        enemyShipTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.SpaceShipEnemy1);
         enemyShipTextureRegion.flip(false, true);
 
-        playerShieldTextureRegion = textureAtlas.findRegion("ShieldBlue");
-        enemyShieldTextureRegion = textureAtlas.findRegion("ShieldEnemyRed");
+        playerShieldTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.ShieldBlue);
+        enemyShieldTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.ShieldRed);
 
-        basicLaserTextureRegion = textureAtlas.findRegion("BulletBlue");
-        enemyLaserTextureRegion = textureAtlas.findRegion("BulletRed");
+        basicLaserTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.BulletBlue);
+        enemyLaserTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.BulletRed);
 
-        explosionTextureRegion = textureAtlas.findRegion("Explosion2");
+        explosionTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.Explosion2);
     }
 
     private void initGameObjects() {
