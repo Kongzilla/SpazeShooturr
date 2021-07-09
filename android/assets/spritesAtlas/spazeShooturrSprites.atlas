@@ -32,6 +32,13 @@ BulletRed
   orig: 88, 128
   offset: 0, 0
   index: -1
+BulletYellow
+  rotate: false
+  xy: 2166, 1653
+  size: 88, 128
+  orig: 88, 128
+  offset: 0, 0
+  index: -1
 DarkBackgroundFilter
   rotate: false
   xy: 2, 2966
@@ -135,12 +142,5 @@ StarBackground04
   xy: 1084, 802
   size: 1080, 1080
   orig: 1080, 1080
-  offset: 0, 0
-  index: -1
-YellowBullet
-  rotate: false
-  xy: 2166, 1653
-  size: 88, 128
-  orig: 88, 128
   offset: 0, 0
   index: -1
