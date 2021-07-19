@@ -4,6 +4,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.spazeshooturr.GameScreen;
 
@@ -11,18 +12,22 @@ import java.util.Random;
 
 public class SpazeShooturr extends Game {
 	GameScreen gameScreen;
+	TextureAtlas textureAtlas;
 
 	public static Random random = new Random();
 
 	@Override
 	public void create() {
-		gameScreen = new GameScreen();
+		// set up the texture atlas
+		textureAtlas = new TextureAtlas(ConstStrings.Texture.AtlasPath);
+		gameScreen = new GameScreen(textureAtlas, new ScreenNavigation(this), new float[]{});
 		setScreen(gameScreen);
 	}
 
 	@Override
 	public void dispose() {
 		gameScreen.dispose();
+		SoundPlayer.dispose();
 	}
 
 	@Override
@@ -33,5 +38,12 @@ public class SpazeShooturr extends Game {
 	@Override
 	public void resize(int width, int height) {
 		gameScreen.resize(width, height);
+	}
+
+	public void level1(float[] backgroundOffsets) {
+		if (backgroundOffsets.length > 0) {
+			gameScreen.setBackgroundOffsets(backgroundOffsets);
+		}
+		setScreen(gameScreen);
 	}
 }
