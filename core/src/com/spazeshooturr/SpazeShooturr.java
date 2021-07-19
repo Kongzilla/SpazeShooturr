@@ -12,6 +12,7 @@ import java.util.Random;
 
 public class SpazeShooturr extends Game {
 	GameScreen gameScreen;
+	MainMenu mainMenuScreen;
 	TextureAtlas textureAtlas;
 
 	public static Random random = new Random();
@@ -21,11 +22,13 @@ public class SpazeShooturr extends Game {
 		// set up the texture atlas
 		textureAtlas = new TextureAtlas(ConstStrings.Texture.AtlasPath);
 		gameScreen = new GameScreen(textureAtlas, new ScreenNavigation(this), new float[]{});
+		mainMenuScreen = new MainMenu(textureAtlas, new ScreenNavigation(this), new float[]{});
 		setScreen(gameScreen);
 	}
 
 	@Override
 	public void dispose() {
+		mainMenuScreen.dispose();
 		gameScreen.dispose();
 		SoundPlayer.dispose();
 	}
@@ -38,6 +41,13 @@ public class SpazeShooturr extends Game {
 	@Override
 	public void resize(int width, int height) {
 		gameScreen.resize(width, height);
+	}
+
+	public void mainMenu(float[] backgroundOffsets) {
+		if (backgroundOffsets.length > 0) {
+			mainMenuScreen.setBackgroundOffsets(backgroundOffsets);
+		}
+		setScreen(mainMenuScreen);
 	}
 
 	public void level1(float[] backgroundOffsets) {
