@@ -5,7 +5,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 
 public class SoundPlayer {
-    private static Sound
+    private static final Sound
         enemyShipDown = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShipDown3)),
         playerShieldDamage = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShieldDamage)),
         playerShieldDown = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShieldDown)),
@@ -13,7 +13,7 @@ public class SoundPlayer {
         playerShipDown2 = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShipDown2)),
         playerShooting = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.Shooting2));
 
-    private static Music
+    private static final Music
         mainTheme = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Theme)),
         level1 = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Level1));
 
