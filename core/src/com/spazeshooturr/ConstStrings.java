@@ -26,6 +26,10 @@ public class ConstStrings {
         public static final String
             AtlasPath = "spritesAtlas/spazeShooturrSprites.atlas",
 
+            // Buttons
+            ButtonStart = "ButtonStart",
+            ButtonExit = "ButtonExit",
+
             // Background
             StarBg0 = "StarBackground00",
             StarBg1 = "StarBackground01",
