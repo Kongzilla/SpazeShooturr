@@ -14,4 +14,8 @@ public class ScreenNavigation {
     public void level1(float[] backgroundOffsets) {
         gameObject.level1(backgroundOffsets);
     }
+
+    public void exit() {
+        gameObject.exit();
+    }
 }

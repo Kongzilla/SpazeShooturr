@@ -2,6 +2,7 @@ package com.spazeshooturr;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -55,5 +56,10 @@ public class SpazeShooturr extends Game {
 			gameScreen.setBackgroundOffsets(backgroundOffsets);
 		}
 		setScreen(gameScreen);
+	}
+
+	public void exit() {
+		Gdx.app.exit();
+		System.exit(0);
 	}
 }
