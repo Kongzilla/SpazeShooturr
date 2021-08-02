@@ -41,7 +41,7 @@ public class SpazeShooturr extends Game {
 
 	@Override
 	public void resize(int width, int height) {
-		gameScreen.resize(width, height);
+		getScreen().resize(width, height);
 	}
 
 	public void mainMenu(float[] backgroundOffsets) {
