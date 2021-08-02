@@ -30,7 +30,7 @@ public class GameScreen extends ScrollingBgScreen {
             explosionTextureRegion;
 
     // timing
-    private float enemySpawnTimer = 0;
+    private float enemySpawnTimer;
 
     // world parameters
     private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
@@ -44,8 +44,8 @@ public class GameScreen extends ScrollingBgScreen {
     private LinkedList<Explosion> explosionList;
 
     // game data
-    private int score = 0;
-    private int nbEnemiesDestroyed = 0;
+    private int score;
+    private int nbEnemiesDestroyed;
     BitmapFont font;
     float hudVerticalMargin, hudLeftX, hudRightX, hudCentreX, hudRow1Y, hudRow2Y, hudSectionWidth;
 
@@ -83,6 +83,9 @@ public class GameScreen extends ScrollingBgScreen {
 
     private void initGameObjects() {
         initGameSettings();
+        enemySpawnTimer = 0;
+        score = 0;
+        nbEnemiesDestroyed = 0;
         playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2F,WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 1F, 4, gameSettings.playerLaserMovementSpeed, gameSettings.playerTimeBetweenShots,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
