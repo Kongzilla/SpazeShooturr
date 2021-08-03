@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -21,6 +22,7 @@ public abstract class ScrollingBgScreen implements Screen {
     // screen
     protected Camera camera;
     protected Viewport viewport;
+    protected Stage stage;
 
     // graphics
     protected SpriteBatch batch;
@@ -39,6 +41,23 @@ public abstract class ScrollingBgScreen implements Screen {
     protected final float WORLD_WIDTH = Gdx.graphics.getWidth() * WORLD_HEIGHT / Gdx.graphics.getHeight();
     protected int backgroundMode = 0;
     private int nbBackgroundLayers = 0;
+
+    // speed transition
+    // TODO : refactor in a cleaner way
+    protected boolean isChangingSpeed = false;
+    protected boolean isHalfTransition = false;
+    protected float transitionDeltaTime = 0f;
+    protected float halfTime = 0f;
+    protected float initialSpeed = 0f;
+    protected float targetSpeed = 0f;
+    protected final float fastCruiseSpeed = WORLD_HEIGHT * 8;
+    protected float speedDifference = 0f;
+    protected float elapsedDeltaTime = 0f;
+    protected float totalElapsedDeltaTime = 0f;
+
+    // level change
+    protected boolean queueChangeLevel = false;
+    protected boolean changeLevelNow = false;
 
     // util objects
     ScreenNavigation screenNavigation;
@@ -63,6 +82,8 @@ public abstract class ScrollingBgScreen implements Screen {
 
         camera = new OrthographicCamera();
         viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
+        stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
 
         initTextures(textureAtlas, backgroundOffsets);
         initObjectContents();
@@ -95,6 +116,12 @@ public abstract class ScrollingBgScreen implements Screen {
     protected abstract void renderContent(float deltaTime);
 
     /**
+     *  Called inside <b>hide</b>, child class must implement
+     *  and add any objects to clear or reset inside this method.
+     */
+    protected abstract void clearAndReset();
+
+    /**
      *  Implement music to be played for this screen.
      */
     protected abstract void playMusic();
@@ -103,6 +130,12 @@ public abstract class ScrollingBgScreen implements Screen {
      *  Implement music to stop for this screen.
      */
     protected abstract void stopMusic();
+
+    /**
+     *  Implement screen to change to after <b>speedTransitionAndLevelChange</b> call
+     *  if <b>this.shouldChangeLevel</b> is set to <b>true</b>.
+     */
+    protected abstract void defaultChangeScreen();
 
     // overrides
 
@@ -117,8 +150,10 @@ public abstract class ScrollingBgScreen implements Screen {
         batch.begin();
 
         // scrolling background
+        checkAndChangeSpeed(deltaTime);
         renderBackground(deltaTime);
         renderContent(deltaTime);
+        checkChangeLevel();
 
         batch.end();
     }
@@ -142,6 +177,7 @@ public abstract class ScrollingBgScreen implements Screen {
     @Override
     public void hide() {
         stopMusic();
+        clearAndReset();
     }
 
     @Override
@@ -159,6 +195,27 @@ public abstract class ScrollingBgScreen implements Screen {
 
     protected float[] getBackgroundOffsets() {
         return backgroundOffsets.clone();
+    }
+
+    /**
+     * Launches change in background scrolling speed with a transition, and allows for screen change after transition
+     * @param transitionTimeInSec type <b>float</b> : transition time in seconds
+     *                            for the background scrolling speed
+     * @param targetSpeed type <b>float</b> : background scrolling speed to transition to
+     * @param changeLevel type <b>boolean</b> : set to true to change screen
+     *                    at the end of speed transition
+     */
+    protected void speedTransitionAndLevelChange(float transitionTimeInSec, float targetSpeed, boolean changeLevel) {
+        this.targetSpeed = targetSpeed;
+        initialSpeed = backgroundMaxScrollingSpeed;
+        transitionDeltaTime = transitionTimeInSec;
+        elapsedDeltaTime = 0f;
+        totalElapsedDeltaTime = 0f;
+        isChangingSpeed = true;
+        isHalfTransition = false;
+        speedDifference = fastCruiseSpeed - initialSpeed;
+
+        this.queueChangeLevel = changeLevel;
     }
 
     // private methods
@@ -219,6 +276,41 @@ public abstract class ScrollingBgScreen implements Screen {
             else if (layer == 4 && backgroundMode == 1) {
                 batch.draw(backgroundFilterLight, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
             }
+        }
+    }
+
+
+    private void checkAndChangeSpeed(float deltaTime) {
+        if (isChangingSpeed) {
+            halfTime = transitionDeltaTime / 2;
+            if (totalElapsedDeltaTime < transitionDeltaTime) {
+                float deltaPosition = elapsedDeltaTime / deltaTime;
+                float totalDeltaPos = halfTime / deltaTime;
+                float speedIncrement = speedDifference / totalDeltaPos;
+                if (!isHalfTransition) {
+                    if (backgroundMaxScrollingSpeed >= fastCruiseSpeed) {
+                        isHalfTransition = true;
+                        initialSpeed = backgroundMaxScrollingSpeed;
+                        elapsedDeltaTime = 0f;
+                        speedDifference = targetSpeed - initialSpeed;
+                    }
+                }
+                backgroundMaxScrollingSpeed = initialSpeed + (deltaPosition * speedIncrement);
+                elapsedDeltaTime += deltaTime;
+                totalElapsedDeltaTime += deltaTime;
+            }
+            else {
+                isChangingSpeed = false;
+                queueChangeLevel = false;
+                changeLevelNow = true;
+            }
+        }
+    }
+
+    private void checkChangeLevel() {
+        if (changeLevelNow == true) {
+            changeLevelNow = false;
+            defaultChangeScreen();
         }
     }
 }

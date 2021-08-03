@@ -24,7 +24,7 @@ public class SpazeShooturr extends Game {
 		textureAtlas = new TextureAtlas(ConstStrings.Texture.AtlasPath);
 		gameScreen = new GameScreen(textureAtlas, new ScreenNavigation(this), new float[]{});
 		mainMenuScreen = new MainMenu(textureAtlas, new ScreenNavigation(this), new float[]{});
-		setScreen(gameScreen);
+		setScreen(mainMenuScreen);
 	}
 
 	@Override

@@ -10,6 +10,10 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -18,23 +22,64 @@ import java.util.ListIterator;
 
 public class MainMenu extends ScrollingBgScreen {
 
+    // buttons
+    private ImageButton startImageButton, exitImageButton;
+
     MainMenu(TextureAtlas textureAtlas, ScreenNavigation screenNavigation,  float[] backgroundOffsets) {
         super(textureAtlas, screenNavigation, 0, backgroundOffsets);
     }
 
     @Override
     protected void initObjectContents() {
+        backgroundMaxScrollingSpeed = WORLD_HEIGHT / 8;
+        startImageButton.addListener(new InputListener() {
+            @Override
+            public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                return true;
+            }
+
+            @Override
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                startGame();
+            }
+        });
+        stage.addActor(startImageButton);
+
+        exitImageButton.addListener(new InputListener() {
+            @Override
+            public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                return true;
+            }
+
+            @Override
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                screenNavigation.exit();
+            }
+        });
+        stage.addActor(exitImageButton);
 
     }
 
     @Override
     protected void initAdditionalTextures() {
-
+        startImageButton = new ImageButton(new TextureRegionDrawable(textureAtlas.findRegion(ConstStrings.Texture.ButtonStart)));
+        startImageButton.setSize(WORLD_WIDTH * 0.7f, WORLD_WIDTH * 0.7f * startImageButton.getHeight() / startImageButton.getWidth());
+        startImageButton.setPosition(WORLD_WIDTH * 0.15f, WORLD_HEIGHT * 0.5f);
+        exitImageButton = new ImageButton(new TextureRegionDrawable(textureAtlas.findRegion(ConstStrings.Texture.ButtonExit)));
+        exitImageButton.setSize(WORLD_WIDTH * 0.7f, WORLD_WIDTH * 0.7f * exitImageButton.getHeight() / exitImageButton.getWidth());
+        exitImageButton.setPosition(WORLD_WIDTH * 0.15f, WORLD_HEIGHT * 0.3f);
     }
 
     @Override
     protected void renderContent(float deltaTime) {
+        stage.act(deltaTime);
+        startImageButton.draw(batch, 1f);
+        exitImageButton.draw(batch, 1f);
+    }
 
+    @Override
+    protected void clearAndReset() {
+        stage.clear();
     }
 
     @Override
@@ -49,5 +94,14 @@ public class MainMenu extends ScrollingBgScreen {
 
     @Override
     public void dispose() {
+    }
+
+    @Override
+    protected void defaultChangeScreen() {
+        screenNavigation.level1(backgroundOffsets);
+    }
+
+    private void startGame() {
+        speedTransitionAndLevelChange(1.5f, WORLD_HEIGHT / 2, true);
     }
 }

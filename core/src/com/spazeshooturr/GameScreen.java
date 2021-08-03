@@ -151,6 +151,11 @@ public class GameScreen extends ScrollingBgScreen {
     }
 
     @Override
+    protected void clearAndReset() {
+
+    }
+
+    @Override
     protected void playMusic() {
         SoundPlayer.level1(true);
     }
@@ -158,6 +163,11 @@ public class GameScreen extends ScrollingBgScreen {
     @Override
     protected void stopMusic() {
         SoundPlayer.level1(false);
+    }
+
+    @Override
+    protected void defaultChangeScreen() {
+        screenNavigation.mainMenu(backgroundOffsets);
     }
 
     private void updateAndRenderHUD() {
