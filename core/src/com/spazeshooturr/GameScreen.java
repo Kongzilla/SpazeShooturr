@@ -305,9 +305,13 @@ public class GameScreen extends ScrollingBgScreen {
                     playerSpaceShip.shield = 6;
                     --playerSpaceShip.lives;
                     SoundPlayer.playerShipDown();
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
+                    if (playerSpaceShip.lives <= 0) {
+                        screenNavigation.mainMenu(backgroundOffsets);
+                    } else {
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
+                    }
                 }
                 else {
                     if (playerSpaceShip.shield != 0) {
