@@ -19,9 +19,9 @@ public class SoundPlayer {
         mainMenu = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.MainMenu));
 
     public SoundPlayer() {
-        mainTheme.setVolume(0.8F);
+        mainTheme.setVolume(0.6F);
         mainTheme.setLooping(true);
-        level1.setVolume(0.8F);
+        level1.setVolume(0.6F);
         level1.setLooping(true);
         mainMenu.setVolume(0.6F);
         mainMenu.setLooping(true);
