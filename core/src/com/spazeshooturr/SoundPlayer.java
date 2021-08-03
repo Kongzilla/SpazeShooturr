@@ -15,13 +15,16 @@ public class SoundPlayer {
 
     private static final Music
         mainTheme = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Theme)),
-        level1 = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Level1));
+        level1 = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Level1)),
+        mainMenu = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.MainMenu));
 
     public SoundPlayer() {
         mainTheme.setVolume(0.8F);
         mainTheme.setLooping(true);
         level1.setVolume(0.8F);
         level1.setLooping(true);
+        mainMenu.setVolume(0.6F);
+        mainMenu.setLooping(true);
     }
 
     public static void dispose() {
@@ -33,6 +36,7 @@ public class SoundPlayer {
         playerShooting.dispose();
         mainTheme.dispose();
         level1.dispose();
+        mainMenu.dispose();
     }
 
     public static void enemyShipDown() {
@@ -76,6 +80,16 @@ public class SoundPlayer {
             level1.play();
         } else {
             level1.stop();
+        }
+    }
+
+    public static void mainMenu(boolean play) {
+        if (play) {
+            mainMenu.setVolume(0.6F);
+            mainMenu.setLooping(true);
+            mainMenu.play();
+        } else {
+            mainMenu.stop();
         }
     }
 }

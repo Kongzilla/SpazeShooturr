@@ -19,7 +19,8 @@ public class ConstStrings {
     public static class BgMusic {
         public static final String
             Level1 = "soundTracks/SpaceAttack.mp3",
-            Theme = "soundTracks/SpaceTheme.mp3";
+            Theme = "soundTracks/SpaceTheme.mp3",
+            MainMenu = "soundTracks/SpaceMenuTheme.mp3";
     }
 
     public static class Texture {

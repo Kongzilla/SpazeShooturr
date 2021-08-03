@@ -84,12 +84,12 @@ public class MainMenu extends ScrollingBgScreen {
 
     @Override
     protected void playMusic() {
-        SoundPlayer.mainTheme(true);
+        SoundPlayer.mainMenu(true);
     }
 
     @Override
     protected void stopMusic() {
-        SoundPlayer.mainTheme(false);
+        SoundPlayer.mainMenu(false);
     }
 
     @Override
