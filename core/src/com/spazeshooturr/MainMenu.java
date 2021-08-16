@@ -24,6 +24,7 @@ public class MainMenu extends ScrollingBgScreen {
 
     // buttons
     private ImageButton startImageButton, exitImageButton;
+    private TextureRegion title;
 
     MainMenu(TextureAtlas textureAtlas, ScreenNavigation screenNavigation,  float[] backgroundOffsets) {
         super(textureAtlas, screenNavigation, 0, backgroundOffsets);
@@ -62,16 +63,18 @@ public class MainMenu extends ScrollingBgScreen {
 
     @Override
     protected void initAdditionalTextures() {
+        title = textureAtlas.findRegion(ConstStrings.Texture.Title1);
         startImageButton = new ImageButton(new TextureRegionDrawable(textureAtlas.findRegion(ConstStrings.Texture.ButtonStart)));
-        startImageButton.setSize(WORLD_WIDTH * 0.7f, WORLD_WIDTH * 0.7f * startImageButton.getHeight() / startImageButton.getWidth());
-        startImageButton.setPosition(WORLD_WIDTH * 0.15f, WORLD_HEIGHT * 0.5f);
+        startImageButton.setSize(WORLD_WIDTH * 0.5f, WORLD_WIDTH * 0.5f * startImageButton.getHeight() / startImageButton.getWidth());
+        startImageButton.setPosition(WORLD_WIDTH * 0.25f, WORLD_HEIGHT * 0.4f);
         exitImageButton = new ImageButton(new TextureRegionDrawable(textureAtlas.findRegion(ConstStrings.Texture.ButtonExit)));
-        exitImageButton.setSize(WORLD_WIDTH * 0.7f, WORLD_WIDTH * 0.7f * exitImageButton.getHeight() / exitImageButton.getWidth());
-        exitImageButton.setPosition(WORLD_WIDTH * 0.15f, WORLD_HEIGHT * 0.3f);
+        exitImageButton.setSize(WORLD_WIDTH * 0.5f, WORLD_WIDTH * 0.5f * exitImageButton.getHeight() / exitImageButton.getWidth());
+        exitImageButton.setPosition(WORLD_WIDTH * 0.25f, WORLD_HEIGHT * 0.25f);
     }
 
     @Override
     protected void renderContent(float deltaTime) {
+        batch.draw(title,0, WORLD_HEIGHT * 0.6f, WORLD_WIDTH, WORLD_WIDTH * title.getRegionHeight() / title.getRegionWidth());
         stage.act(deltaTime);
         startImageButton.draw(batch, 1f);
         exitImageButton.draw(batch, 1f);

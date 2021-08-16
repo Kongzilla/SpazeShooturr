@@ -55,6 +55,14 @@ public class ConstStrings {
             BulletGreen = "BulletGreen",
             BulletYellow = "BulletYellow",
             Explosion1 = "Explosion",
-            Explosion2 = "Explosion2";
+            Explosion2 = "Explosion2",
+
+            // Title
+            Title1 = "SpazeShooturr",
+            Title2 = "SpazeShooturr2",
+            Title3 = "SpazeShooturr3",
+            Title4 = "SpazeShooturr4",
+            Title5 = "SpazeShooturr5",
+            Title6 = "SpazeShooturr6";
     }
 }

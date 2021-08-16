@@ -6,154 +6,196 @@ filter: Nearest, Nearest
 repeat: none
 BulletBlue
   rotate: false
-  xy: 1356, 169
+  xy: 2745, 1707
   size: 88, 128
   orig: 88, 128
   offset: 0, 0
   index: -1
 BulletGreen
   rotate: false
-  xy: 2039, 672
+  xy: 2960, 676
   size: 88, 128
   orig: 88, 128
   offset: 0, 0
   index: -1
 BulletPurple
   rotate: false
-  xy: 2166, 1653
+  xy: 2818, 2754
   size: 88, 128
   orig: 88, 128
   offset: 0, 0
   index: -1
 BulletRed
   rotate: false
-  xy: 3248, 3158
+  xy: 3900, 3910
   size: 88, 128
   orig: 88, 128
   offset: 0, 0
   index: -1
 BulletYellow
   rotate: false
-  xy: 2818, 2728
+  xy: 2745, 1577
   size: 88, 128
   orig: 88, 128
   offset: 0, 0
   index: -1
 ButtonExit
   rotate: false
-  xy: 2818, 2858
+  xy: 2818, 2884
   size: 318, 106
   orig: 318, 106
   offset: 0, 0
   index: -1
 ButtonStart
   rotate: false
-  xy: 3248, 3288
+  xy: 2, 18
   size: 456, 106
   orig: 456, 106
   offset: 0, 0
   index: -1
 DarkBackgroundFilter
   rotate: false
-  xy: 2, 2966
+  xy: 2, 2992
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 DarkBackgroundFilterLight
   rotate: false
-  xy: 2, 1884
+  xy: 2, 1910
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 EnemySpaceShip
   rotate: false
-  xy: 1356, 299
+  xy: 2166, 1837
   size: 681, 501
   orig: 681, 501
   offset: 0, 0
   index: -1
 Explosion
   rotate: false
-  xy: 3900, 4014
+  xy: 3900, 4040
   size: 192, 32
   orig: 192, 32
   offset: 0, 0
   index: -1
 Explosion2
   rotate: false
-  xy: 2, 2
+  xy: 2166, 806
   size: 1152, 96
   orig: 1152, 96
   offset: 0, 0
   index: -1
 ShieldBlue
   rotate: false
-  xy: 2166, 2314
+  xy: 2166, 2340
   size: 650, 650
   orig: 650, 650
   offset: 0, 0
   index: -1
 ShieldEnemyRed
   rotate: false
-  xy: 2, 100
+  xy: 2, 126
   size: 700, 700
   orig: 700, 700
   offset: 0, 0
   index: -1
 ShieldGreen
   rotate: false
-  xy: 3248, 3396
+  xy: 3248, 3422
   size: 650, 650
   orig: 650, 650
   offset: 0, 0
   index: -1
 ShieldPurple
   rotate: false
-  xy: 704, 150
+  xy: 704, 176
   size: 650, 650
   orig: 650, 650
   offset: 0, 0
   index: -1
 SpaceShip
   rotate: false
-  xy: 2166, 1783
+  xy: 2166, 1306
   size: 577, 529
   orig: 577, 529
   offset: 0, 0
   index: -1
+SpazeShooturr
+  rotate: false
+  xy: 1356, 426
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
+SpazeShooturr2
+  rotate: false
+  xy: 3248, 3020
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
+SpazeShooturr3
+  rotate: false
+  xy: 1356, 24
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
+SpazeShooturr4
+  rotate: false
+  xy: 2166, 904
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
+SpazeShooturr5
+  rotate: false
+  xy: 2158, 404
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
+SpazeShooturr6
+  rotate: false
+  xy: 2158, 2
+  size: 800, 400
+  orig: 800, 400
+  offset: 0, 0
+  index: -1
 StarBackground00
   rotate: false
-  xy: 1084, 2966
+  xy: 1084, 2992
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 StarBackground01
   rotate: false
-  xy: 2, 802
+  xy: 2, 828
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 StarBackground02
   rotate: false
-  xy: 1084, 1884
+  xy: 1084, 1910
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 StarBackground03
   rotate: false
-  xy: 2166, 2966
+  xy: 2166, 2992
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
   index: -1
 StarBackground04
   rotate: false
-  xy: 1084, 802
+  xy: 1084, 828
   size: 1080, 1080
   orig: 1080, 1080
   offset: 0, 0
