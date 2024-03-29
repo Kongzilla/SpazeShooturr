@@ -5,23 +5,26 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 
 public class SoundPlayer {
-    private static Sound
-        enemyShipDown = Gdx.audio.newSound(Gdx.files.internal("soundFX/EnemyShipDown2.mp3")),
-        playerShieldDamage = Gdx.audio.newSound(Gdx.files.internal("soundFX/PlayerShieldDamage.mp3")),
-        playerShieldDown = Gdx.audio.newSound(Gdx.files.internal("soundFX/PlayerShieldDown.mp3")),
-        playerShipDown = Gdx.audio.newSound(Gdx.files.internal("soundFX/PlayerShipDown.mp3")),
-        playerShipDown2 = Gdx.audio.newSound(Gdx.files.internal("soundFX/PlayerShipDown2.mp3")),
-        playerShooting = Gdx.audio.newSound(Gdx.files.internal("soundFX/ShootingSoundShort.mp3"));
+    private static final Sound
+        enemyShipDown = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShipDown3)),
+        playerShieldDamage = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShieldDamage)),
+        playerShieldDown = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShieldDown)),
+        playerShipDown = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShipDown1)),
+        playerShipDown2 = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.ShipDown2)),
+        playerShooting = Gdx.audio.newSound(Gdx.files.internal(ConstStrings.SoundFX.Shooting2));
 
-    private static Music
-        mainTheme = Gdx.audio.newMusic(Gdx.files.internal("soundTracks/SpaceTheme.mp3")),
-        level1 = Gdx.audio.newMusic(Gdx.files.internal("soundTracks/SpaceAttack.mp3"));
+    private static final Music
+        mainTheme = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Theme)),
+        level1 = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.Level1)),
+        mainMenu = Gdx.audio.newMusic(Gdx.files.internal(ConstStrings.BgMusic.MainMenu));
 
     public SoundPlayer() {
-        mainTheme.setVolume(0.8F);
+        mainTheme.setVolume(0.6F);
         mainTheme.setLooping(true);
-        level1.setVolume(0.8F);
+        level1.setVolume(0.6F);
         level1.setLooping(true);
+        mainMenu.setVolume(0.6F);
+        mainMenu.setLooping(true);
     }
 
     public static void dispose() {
@@ -33,6 +36,7 @@ public class SoundPlayer {
         playerShooting.dispose();
         mainTheme.dispose();
         level1.dispose();
+        mainMenu.dispose();
     }
 
     public static void enemyShipDown() {
@@ -76,6 +80,16 @@ public class SoundPlayer {
             level1.play();
         } else {
             level1.stop();
+        }
+    }
+
+    public static void mainMenu(boolean play) {
+        if (play) {
+            mainMenu.setVolume(0.6F);
+            mainMenu.setLooping(true);
+            mainMenu.play();
+        } else {
+            mainMenu.stop();
         }
     }
 }

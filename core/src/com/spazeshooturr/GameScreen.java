@@ -21,34 +21,18 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Locale;
 
-public class GameScreen implements Screen {
-
-    // screen
-
-    private Camera camera;
-    private Viewport viewport;
+public class GameScreen extends ScrollingBgScreen {
 
     // graphics
-    private SpriteBatch batch;
-    private TextureAtlas textureAtlas;
-
-    private TextureRegion[] backgrounds;
-    private TextureRegion backgroundFilter, backgroundFilterLight;
-    private float backgroundHeight; // height of background in World Units
-
     private TextureRegion playerShipTextureRegion, enemyShipTextureRegion,
             playerShieldTextureRegion, enemyShieldTextureRegion,
             basicLaserTextureRegion, enemyLaserTextureRegion,
             explosionTextureRegion;
 
     // timing
-    private float[] backgroundOffsets = {0, 0, 0, 0, 0};
-    private float backgroundMaxScrollingSpeed;
-    private float enemySpawnTimer = 0;
+    private float enemySpawnTimer;
 
     // world parameters
-    private final float WORLD_HEIGHT = 128;
-    private final float WORLD_WIDTH = Gdx.graphics.getWidth() * WORLD_HEIGHT / Gdx.graphics.getHeight();;
     private final float TOUCH_MOVEMENT_THRESHOLD = 0.5F;
     private GameSettings gameSettings;
 
@@ -60,24 +44,13 @@ public class GameScreen implements Screen {
     private LinkedList<Explosion> explosionList;
 
     // game data
-    private int score = 0;
-    private int nbEnemiesDestroyed = 0;
+    private int score;
+    private int nbEnemiesDestroyed;
     BitmapFont font;
     float hudVerticalMargin, hudLeftX, hudRightX, hudCentreX, hudRow1Y, hudRow2Y, hudSectionWidth;
 
-    GameScreen() {
-
-        camera = new OrthographicCamera();
-        viewport = new StretchViewport(WORLD_WIDTH, WORLD_HEIGHT, camera);
-
-        initGameSettings();
-        initTextures();
-        initGameObjects();
-
-        batch = new SpriteBatch();
-        prepareHUD();
-
-        SoundPlayer.level1(true);
+    GameScreen(TextureAtlas textureAtlas, ScreenNavigation screenNavigation, float[] backgroundOffsets) {
+        super(textureAtlas, screenNavigation, 1, backgroundOffsets);
     }
 
     private void initGameSettings() {
@@ -86,7 +59,7 @@ public class GameScreen implements Screen {
 
     private void prepareHUD() {
         // create bitmap font from otf
-        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/Azonix.otf"));
+        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal(ConstStrings.Font.Azonix));
         FreeTypeFontGenerator.FreeTypeFontParameter fontParameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
         fontParameter.size = 44;
         fontParameter.borderWidth = 4F;
@@ -108,37 +81,11 @@ public class GameScreen implements Screen {
         hudSectionWidth = WORLD_WIDTH / 3;
     }
 
-    private void initTextures() {
-        // set up the texture atlas
-        textureAtlas = new TextureAtlas("spritesAtlas/spazeShooturrSprites.atlas");
-
-        backgrounds = new TextureRegion[5];
-        backgrounds[0] = textureAtlas.findRegion("StarBackground00");
-        backgrounds[1] = textureAtlas.findRegion("StarBackground01");
-        backgrounds[2] = textureAtlas.findRegion("StarBackground02");
-        backgrounds[3] = textureAtlas.findRegion("StarBackground03");
-        backgrounds[4] = textureAtlas.findRegion("StarBackground04");
-        backgroundFilter = textureAtlas.findRegion("DarkBackgroundFilter");
-        backgroundFilterLight = textureAtlas.findRegion("DarkBackgroundFilterLight");
-
-        backgroundHeight = WORLD_HEIGHT * 2;
-        backgroundMaxScrollingSpeed = WORLD_HEIGHT / 2;
-
-        // spaceship textures
-        playerShipTextureRegion = textureAtlas.findRegion("SpaceShip");
-        enemyShipTextureRegion = textureAtlas.findRegion("EnemySpaceShip");
-        enemyShipTextureRegion.flip(false, true);
-
-        playerShieldTextureRegion = textureAtlas.findRegion("ShieldBlue");
-        enemyShieldTextureRegion = textureAtlas.findRegion("ShieldEnemyRed");
-
-        basicLaserTextureRegion = textureAtlas.findRegion("BulletBlue");
-        enemyLaserTextureRegion = textureAtlas.findRegion("BulletRed");
-
-        explosionTextureRegion = textureAtlas.findRegion("Explosion2");
-    }
-
     private void initGameObjects() {
+        initGameSettings();
+        enemySpawnTimer = 0;
+        score = 0;
+        nbEnemiesDestroyed = 0;
         playerSpaceShip = new PlayerSpaceShip(WORLD_WIDTH / 2F,WORLD_HEIGHT / 4F,7, 7, 70, 6,
                 1F, 4, gameSettings.playerLaserMovementSpeed, gameSettings.playerTimeBetweenShots,
                 playerShipTextureRegion, playerShieldTextureRegion, basicLaserTextureRegion);
@@ -150,17 +97,29 @@ public class GameScreen implements Screen {
     }
 
     @Override
-    public void show() {
-
+    protected void initObjectContents() {
+        initGameObjects();
+        prepareHUD();
     }
 
     @Override
-    public void render(float deltaTime) {
-        batch.begin();
+    protected void initAdditionalTextures() {
+        // spaceship textures
+        playerShipTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.SpaceShipPlayer1);
+        enemyShipTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.SpaceShipEnemy1);
+        enemyShipTextureRegion.flip(false, true);
 
-        // scrolling background
-        renderBackground(deltaTime);
+        playerShieldTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.ShieldBlue);
+        enemyShieldTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.ShieldRed);
 
+        basicLaserTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.BulletBlue);
+        enemyLaserTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.BulletRed);
+
+        explosionTextureRegion = textureAtlas.findRegion(ConstStrings.Texture.Explosion2);
+    }
+
+    @Override
+    protected void renderContent(float deltaTime) {
         detectInput(deltaTime);
         playerSpaceShip.update(deltaTime);
 
@@ -189,8 +148,26 @@ public class GameScreen implements Screen {
 
         // hud rendering
         updateAndRenderHUD();
+    }
 
-        batch.end();
+    @Override
+    protected void clearAndReset() {
+
+    }
+
+    @Override
+    protected void playMusic() {
+        SoundPlayer.level1(true);
+    }
+
+    @Override
+    protected void stopMusic() {
+        SoundPlayer.level1(false);
+    }
+
+    @Override
+    protected void defaultChangeScreen() {
+        screenNavigation.mainMenu(backgroundOffsets);
     }
 
     private void updateAndRenderHUD() {
@@ -328,9 +305,13 @@ public class GameScreen implements Screen {
                     playerSpaceShip.shield = 6;
                     --playerSpaceShip.lives;
                     SoundPlayer.playerShipDown();
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
-                    explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
+                    if (playerSpaceShip.lives <= 0) {
+                        screenNavigation.mainMenu(backgroundOffsets);
+                    } else {
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 2F));
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 1F));
+                        explosionList.add(new Explosion(explosionTextureRegion, new Rectangle(playerSpaceShip.drawingBox), 0.5F));
+                    }
                 }
                 else {
                     if (playerSpaceShip.shield != 0) {
@@ -411,51 +392,8 @@ public class GameScreen implements Screen {
         }
     }
 
-    private void renderBackground(float deltaTime) {
-        backgroundOffsets[0] += deltaTime * backgroundMaxScrollingSpeed / 15;
-        backgroundOffsets[1] += deltaTime * backgroundMaxScrollingSpeed / 12;
-        backgroundOffsets[2] += deltaTime * backgroundMaxScrollingSpeed / 9;
-        backgroundOffsets[3] += deltaTime * backgroundMaxScrollingSpeed / 3;
-        backgroundOffsets[4] += deltaTime * backgroundMaxScrollingSpeed;
-
-        for (int layer = 0; layer < backgroundOffsets.length; layer++) {
-            if (backgroundOffsets[layer] > WORLD_HEIGHT) {
-                backgroundOffsets[layer] = 0;
-            }
-            batch.draw(backgrounds[layer], 0, -backgroundOffsets[layer], WORLD_WIDTH, WORLD_HEIGHT);
-            batch.draw(backgrounds[layer], 0, -backgroundOffsets[layer] + WORLD_HEIGHT, WORLD_WIDTH, WORLD_HEIGHT);
-            if (layer == 0) {
-                batch.draw(backgroundFilter, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-            }
-            else if (layer == 4) {
-                batch.draw(backgroundFilterLight, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-            }
-        }
-    }
-
-    @Override
-    public void resize(int width, int height) {
-        viewport.update(width, height, true);
-        batch.setProjectionMatrix(camera.combined);
-    }
-
-    @Override
-    public void pause() {
-
-    }
-
-    @Override
-    public void resume() {
-
-    }
-
-    @Override
-    public void hide() {
-
-    }
-
     @Override
     public void dispose() {
-        SoundPlayer.dispose();
+        SoundPlayer.level1(false);
     }
 }
