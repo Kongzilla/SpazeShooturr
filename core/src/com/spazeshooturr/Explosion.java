@@ -29,7 +29,7 @@ public class Explosion {
         this.resizedHeight = boundingBox.height * resizedFactor;
 
         // split texture
-        TextureRegion[][] textureRegion2D = TextureRegion.split(textureRegion.getTexture(), 96, 96);
+        TextureRegion[][] textureRegion2D = textureRegion.split(96, 96);
 
         // convert to 1D array
         TextureRegion[] textureRegion1D = splitAnimationTextureTo1D(textureRegion2D, 12, 1);
