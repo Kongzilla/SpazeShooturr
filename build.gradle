@@ -1,6 +1,9 @@
 buildscript {
 
 
+    ext {
+        agp_version = '8.3.1'
+    }
     repositories {
         mavenLocal()
         mavenCentral()
@@ -9,7 +12,7 @@ buildscript {
         google()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.0'
+        classpath "com.android.tools.build:gradle:$agp_version"
         classpath "com.badlogicgames.gdx:gdx-tools:1.10.0"
 
     }
@@ -36,6 +39,12 @@ allprojects {
         gradlePluginPortal()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://oss.sonatype.org/content/repositories/releases/" }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        javaCompiler = javaToolchains.compilerFor {
+            languageVersion = JavaLanguageVersion.of(8)
+        }
     }
 }
 
